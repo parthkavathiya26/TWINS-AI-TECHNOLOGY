@@ -3,61 +3,98 @@
 
 {% block content %}
 <div class="tw">
-  <section class="hero">
-    <video autoplay muted loop playsinline aria-hidden="true"><source src="{% static 'videos/hero.mp4' %}" type="video/mp4"></video>
-    <h1>Software and AI that move your business forward</h1>
-    <p>We design, build and support intelligent products for startups and enterprises.</p>
-    <div><a class="btn" href="{% url 'contact' %}">Book a free consultation</a><a class="btn alt" href="{% url 'services' %}">See our services</a></div>
-  </section>
+<section class="hero">
+  <video autoplay muted loop playsinline aria-hidden="true"><source src="{% static 'videos/hero.mp4' %}" type="video/mp4"></video>
+  <h1>Intelligent software, crafted for growing businesses</h1>
+  <p>Twins AI Technology brings strategy, design, engineering and AI together, so your idea becomes a reliable product people enjoy using.</p>
+  <div><a class="btn" href="{% url 'contact' %}">Book a call</a><a class="btn ghost" href="{% url 'services' %}">Explore services</a></div>
+</section>
 
-  {% if metrics %}
-  <section class="mist"><div class="grid">
-    {% for m in metrics %}<div><h2>{{ m.number }}</h2><p>{{ m.label }}</p></div>{% endfor %}
-  </div></section>
-  {% endif %}
+<section class="deep" id="services">
+  <h2>Our services</h2>
+  <p>One team for everything from your first screen to your cloud servers.</p>
+  <div class="grid">
+    <div class="card"><h3>AI agents</h3><p>Chat and voice assistants that answer questions, capture leads and update your records.</p></div>
+    <div class="card"><h3>Web development</h3><p>Fast, secure websites and portals that are easy to manage and ready for search.</p></div>
+    <div class="card"><h3>Mobile apps</h3><p>Android and iOS apps with payments, notifications and smooth sign-in.</p></div>
+    <div class="card"><h3>CRM and ERP</h3><p>Sales, inventory, billing and HR connected in one clear system.</p></div>
+    <div class="card"><h3>UI/UX design</h3><p>Research, wireframes and clickable prototypes before development begins.</p></div>
+    <div class="card"><h3>Cloud and support</h3><p>Deployment, backups, monitoring and improvements after launch.</p></div>
+  </div>
+</section>
 
-  <section>
-    <h2>Everything you need to build and scale</h2>
-    <div class="grid">
-      <div><h3>AI agents and chatbots</h3><p>Answer customers and qualify leads on web and WhatsApp, with handover to your team.</p></div>
-      <div><h3>Custom software</h3><p>Portals, booking systems and internal tools built around how your people work.</p></div>
-      <div><h3>Web development</h3><p>Fast, search-friendly websites and web apps for every screen.</p></div>
-      <div><h3>Mobile apps</h3><p>Android and iOS apps with secure sign-in, payments and notifications.</p></div>
-      <div><h3>CRM and ERP</h3><p>Sales, stock, accounts and HR together in one system.</p></div>
-      <div><h3>SaaS products</h3><p>From first prototype to subscriptions, dashboards and cloud deployment.</p></div>
-    </div>
-  </section>
+<section class="navy">
+  <h2>Our approach to success</h2>
+  <div class="grid steps">
+    <div class="card"><h3>1. Discover</h3><p>We learn your goals, users and daily challenges, then define the scope.</p></div>
+    <div class="card"><h3>2. Strategize</h3><p>We plan features, technology, milestones and priorities with you.</p></div>
+    <div class="card"><h3>3. Create</h3><p>We design and build in short cycles, with demos you can respond to.</p></div>
+    <div class="card"><h3>4. Launch</h3><p>We test, deploy, train your team and keep improving the product.</p></div>
+  </div>
+</section>
 
-  <section class="dark">
-    <h2>From idea to launch</h2>
-    <div class="grid">
-      <div><h3>1. Discover</h3><p>We study your goals and agree on scope.</p></div>
-      <div><h3>2. Design</h3><p>You review screens before development starts.</p></div>
-      <div><h3>3. Build and test</h3><p>Short cycles with regular demos.</p></div>
-      <div><h3>4. Launch and support</h3><p>Deployment, training and ongoing improvements.</p></div>
-    </div>
-  </section>
+<section>
+  <h2>Where we make a difference</h2>
+  <div class="row"><b>01</b><div><h3>Automate repetitive work</h3><p>Move approvals, follow-ups, reports and data entry into workflows that run consistently and show you what needs attention.</p></div></div>
+  <div class="row"><b>02</b><div><h3>Serve customers faster</h3><p>Give visitors instant answers on your website and WhatsApp, and pass complex conversations to a person.</p></div></div>
+  <div class="row"><b>03</b><div><h3>See your business clearly</h3><p>Bring sales, stock and operations data into dashboards that support everyday decisions.</p></div></div>
+</section>
 
-  {% if testimonials %}
-  <section class="mist">
-    <h2>What clients say</h2>
-    <div class="grid">
-      {% for t in testimonials %}<div><p>{{ t.feedback }}</p><h3>{{ t.name }}</h3><p>{{ t.company }}</p></div>{% endfor %}
-    </div>
-  </section>
-  {% endif %}
+<section class="deep">
+  <h2>What we can build for you</h2>
+  <div class="tabs">
+    <button type="button" class="btn ghost" data-f="all">All</button>
+    <button type="button" class="btn ghost" data-f="web">Web</button>
+    <button type="button" class="btn ghost" data-f="app">Mobile</button>
+    <button type="button" class="btn ghost" data-f="ai">AI</button>
+  </div>
+  <div class="grid">
+    <div class="card" data-c="web"><h3>Online store</h3><p>Catalogue, cart, payments and order tracking.</p></div>
+    <div class="card" data-c="web"><h3>Business portal</h3><p>Secure logins, documents and role-based dashboards.</p></div>
+    <div class="card" data-c="app"><h3>Booking app</h3><p>Slots, reminders and payments for service businesses.</p></div>
+    <div class="card" data-c="app"><h3>Field team app</h3><p>Visits, attendance and reports from the phone.</p></div>
+    <div class="card" data-c="ai"><h3>Support assistant</h3><p>Answers drawn from your own FAQs and documents.</p></div>
+    <div class="card" data-c="ai"><h3>Document reader</h3><p>Pulls key details from invoices and forms for review.</p></div>
+  </div>
+</section>
 
-  <section>
-    <h2>Common questions</h2>
-    <details><summary>How long does a project take?</summary><p>It depends on scope. You get a timeline after the discovery call.</p></details>
-    <details><summary>How is pricing decided?</summary><p>We estimate from your features and split the work into milestones.</p></details>
-    <details><summary>Do you help after launch?</summary><p>Yes, with maintenance, monitoring and new features.</p></details>
-  </section>
+{% if testimonials %}
+<section><h2>What clients say</h2><div class="grid">
+  {% for t in testimonials %}<div class="card"><p>{{ t.feedback }}</p><h3>{{ t.name }}</h3><p>{{ t.company }}</p></div>{% endfor %}
+</div></section>
+{% endif %}
 
-  <section class="dark">
-    <h2>Have a project in mind?</h2>
-    <p>Tell us what you want to build.</p>
-    <a class="btn" href="{% url 'contact' %}">Talk to our team</a>
-  </section>
+<section>
+  <h2>Common questions</h2>
+  <details><summary>How long does a project take?</summary><p>It depends on scope. You receive a timeline after the discovery call.</p></details>
+  <details><summary>How is pricing decided?</summary><p>We estimate from features and integrations, then split work into milestones.</p></details>
+  <details><summary>Can you improve our current software?</summary><p>Yes. We review it first, then suggest what to keep, fix or rebuild.</p></details>
+  <details><summary>Do you support us after launch?</summary><p>Yes, with maintenance, monitoring and new features.</p></details>
+</section>
+
+<section class="deep">
+  <h2>Let's build something great</h2>
+  <p>Tell us about your idea and we will suggest a practical first step.</p>
+  <a class="btn" href="{% url 'contact' %}">Start your project</a>
+  <div class="word">TWINS AI</div>
+</section>
 </div>
+
+<nav class="dock" aria-label="Quick links">
+  <a href="#services">Services</a>
+  <a class="opt" href="{% url 'about' %}">About</a>
+  <a class="opt" href="{% url 'case_studies' %}">Work</a>
+  <a class="opt" href="{% url 'careers' %}">Careers</a>
+  <a href="{% url 'contact' %}">Book a call</a>
+</nav>
+
+<script>
+document.querySelectorAll('.tw [data-f]').forEach(function(b){
+  b.onclick=function(){
+    document.querySelectorAll('.tw [data-c]').forEach(function(c){
+      c.hidden=b.dataset.f!=='all'&&c.dataset.c!==b.dataset.f;
+    });
+  };
+});
+</script>
 {% endblock %}
