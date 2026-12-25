@@ -110,3 +110,9 @@ html{scroll-behavior:smooth}
   .app-wrapper .home-dark-section{margin:16px 8px;border-radius:24px}
   .app-wrapper .detail-hero,.app-wrapper .service-detail-hero{border-radius:0 0 26px 26px}
 }
+/* ===== dark background par badho text dekhay ===== */
+.app-wrapper :is(.home-dark-section,.metrics-section,.home-cta) :is(.why-card,.feature-card,.service-card,.metric-card,.career-card,.blog-card) *:not(img,input,textarea,select,.btn-primary,.btn-glow,.cta-btn){color:#f4eadc!important;-webkit-text-fill-color:#f4eadc;opacity:1!important}
+.app-wrapper :is(.home-dark-section,.metrics-section,.home-cta) :is(.why-card,.feature-card,.service-card,.metric-card,.career-card,.blog-card) :is(a:not(.btn-primary,.cta-btn),.metric-number){color:#ffb547!important;-webkit-text-fill-color:#ffb547}
+.app-wrapper :is(.home-dark-section,.metrics-section,.home-cta,.detail-hero,.service-detail-hero) :is(h1,h2,h3,h4,h5,p,li,small,strong,label){color:#f4eadc!important}
+.captcha-error{background:#fde8e8;color:#9b1c1c;padding:12px 16px;border-radius:12px;margin-bottom:14px}
+.hp-field{position:absolute!important;left:-9999px}

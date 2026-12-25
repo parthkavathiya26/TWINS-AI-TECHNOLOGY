@@ -122,60 +122,50 @@ def about_page(request):
 
 
 
+import random
+
+
 def contact_page(request):
+    error = None
+
     if request.method == "POST":
-        name = request.POST.get("name")
-        email = request.POST.get("email")
-        subject = request.POST.get("subject")
-        message = request.POST.get("message")
+        expected = request.session.pop("captcha_answer", None)
+        answer = request.POST.get("captcha", "").strip()
 
-        ContactMessage.objects.create(
-            name=name,
-            email=email,
-            subject=subject,
-            message=message,
-        )
+        if request.POST.get("website") or expected is None or answer != str(expected):
+            error = "Captcha answer is incorrect. Please try again."
+        else:
+            name = request.POST.get("name", "")
+            email = request.POST.get("email", "")
+            subject = request.POST.get("subject", "")
+            message = request.POST.get("message", "")
 
-        admin_subject = f"New Contact Message from {name}"
-        admin_message = f"""
-Name: {name}
-Email: {email}
-Subject: {subject}
-Message: {message}
-"""
+            ContactMessage.objects.create(
+                name=name, email=email, subject=subject, message=message
+            )
 
-        user_subject = "Thank You for Contacting TwinsAI Tech"
-        user_message = f"""
-Hi {name},
+            send_mail(
+                f"New Contact Message from {name}",
+                f"Name: {name}\nEmail: {email}\nSubject: {subject}\nMessage: {message}",
+                settings.DEFAULT_FROM_EMAIL,
+                ["info.twinsaitech@gmail.com"],
+                fail_silently=True,
+            )
+            send_mail(
+                "Thank You for Contacting TwinsAI Tech",
+                f"Hi {name},\n\nThank you for contacting us.\nWe will get back to you shortly.\n\nRegards,\nTwinsAI Tech",
+                settings.DEFAULT_FROM_EMAIL,
+                [email],
+                fail_silently=True,
+            )
 
-Thank you for contacting us.
-We will get back to you shortly.
+            messages.success(request, "Message sent successfully!")
+            return redirect("contact_success")
 
-Regards,
-TwinsAI Tech
-"""
-
-        # 👇 DIRECT SEND MAIL (NO THREADING)
-        send_mail(
-            admin_subject,
-            admin_message,
-            settings.DEFAULT_FROM_EMAIL,
-            ['info.twinsaitech@gmail.com'],
-            fail_silently=True,
-        )
-
-        send_mail(
-            user_subject,
-            user_message,
-            settings.DEFAULT_FROM_EMAIL,
-            [email],
-            fail_silently=True,
-        )
-
-        messages.success(request, "Message sent successfully!")
-        return redirect("contact_success")
-
-    return render(request, "public/contact.html")
+    a, b = random.randint(2, 9), random.randint(2, 9)
+    request.session["captcha_answer"] = a + b
+    return render(request, "public/contact.html",
+                  {"error": error, "a": a, "b": b, "old": request.POST})
 # ================= CAREER =================
 
 def career_page(request):

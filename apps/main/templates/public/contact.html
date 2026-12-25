@@ -99,21 +99,20 @@ secure, cloud-native and performance-driven digital systems.
 
         <h3 style="margin-bottom:20px;">Request Consultation</h3>
 
-        <form method="post" class="contact-form">
-          {% csrf_token %}
+<form method="post" class="contact-form">
+  {% csrf_token %}
+  {% if error %}<div class="captcha-error" role="alert">{{ error }}</div>{% endif %}
 
-          <input type="text" name="name" placeholder="Full Name" required>
-          <input type="email" name="email" placeholder="Business Email" required>
-          <input type="text" name="subject" placeholder="Project Type / Subject">
+  <input type="text" name="name" placeholder="Full Name" value="{{ old.name }}" required>
+  <input type="email" name="email" placeholder="Business Email" value="{{ old.email }}" required>
+  <input type="text" name="subject" placeholder="Project Type / Subject" value="{{ old.subject }}">
+  <textarea name="message" rows="6" placeholder="Tell us about your project goals, timeline and requirements..." required>{{ old.message }}</textarea>
 
-          <textarea name="message" rows="6"
-            placeholder="Tell us about your project goals, timeline and requirements..."
-            required></textarea>
+  <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <input type="number" name="captcha" placeholder="What is {{ a }} + {{ b }}?" aria-label="What is {{ a }} plus {{ b }}?" required>
 
-          <button type="submit" class="btn-primary">
-            Send Message →
-          </button>
-        </form>
+  <button type="submit" class="btn-primary">Send Message →</button>
+</form>
 
       </div>
 
