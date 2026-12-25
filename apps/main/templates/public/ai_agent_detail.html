@@ -1,0 +1,174 @@
+{% extends "public/base.html" %}
+{% load static %}
+
+{% block title %}{{ agent.name }} | TWINS AI TECHNOLOGY{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="service-detail-hero">
+  <div class="section-container fade-up">
+    <span class="service-tag">AI PRODUCT</span>
+    <h1>{{ agent.name }}</h1>
+   <p class="service-subtitle">
+  {{ agent.short_description }}
+</p>
+    <div style="margin-top:20px; display:flex; gap:15px; flex-wrap:wrap;">
+
+<div class="ai-buttons">
+
+    {% comment %}
+    <a href="{% url 'ai_agent_demo' agent.slug %}" class="btn-glow">
+        🚀 Try Live Demo
+    </a>
+    {% endcomment %}
+
+    <a href="{% url 'contact' %}" class="btn-secondary">
+        Request Enterprise Plan
+    </a>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ================= DESCRIPTION SECTION ================= -->
+<section class="service-detail-content">
+  <div class="section-container fade-up">
+
+    <h2>About {{ agent.name }}</h2>
+
+    <p style="margin-top:20px; line-height:1.8;">
+      {{ agent.description }}
+    </p>
+
+  </div>
+</section>
+
+
+<!-- DASHBOARD PREVIEW -->
+ {% comment %}
+<section class="service-detail-content">
+  <div class="section-container fade-up">
+
+    <h2>Live Dashboard Preview</h2>
+
+    {% if agent.image %}
+      <img src="{{ agent.image.url }}" 
+           style="width:100%; border-radius:12px; margin-top:20px;">
+    {% else %}
+      <img src="{% static 'images/company-overview.jpg' %}" 
+           style="width:100%; border-radius:12px; margin-top:20px;">
+    {% endif %}
+
+  </div>
+</section>
+{% endcomment %}
+
+<!-- PERFORMANCE METRICS -->
+<section class="home-dark-section">
+  <div class="section-container fade-up">
+
+    <h2 class="section-title">Performance Metrics</h2>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        ⚡ <strong>{{ agent.response_time|default:"< 2s" }}</strong><br>Avg Response Time
+      </div>
+
+      <div class="feature-card">
+        🎯 <strong>{{ agent.accuracy|default:"98%" }}</strong><br>Decision Accuracy
+      </div>
+
+      <div class="feature-card">
+        📈 <strong>{{ agent.roi|default:"35%" }}</strong><br>Average ROI Increase
+      </div>
+
+      <div class="feature-card">
+        🛡 <strong>Enterprise</strong><br>Security Level
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- DEMO VIDEO SECTION -->
+ {% comment %}
+<section class="service-detail-content">
+  <div class="section-container fade-up">
+
+    <h2>Product Demo</h2>
+
+    <div style="margin-top:20px;">
+      <iframe width="100%" height="450"
+        src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+        title="AI Agent Demo"
+        frameborder="0"
+        allowfullscreen
+        style="border-radius:12px;">
+      </iframe>
+    </div>
+
+  </div>
+</section>
+{% endcomment %}
+
+<!-- PRICING -->
+ {% comment %}
+<section class="services-section">
+  <div class="section-container">
+
+    <h2 class="section-title fade-up">Pricing Plans</h2>
+
+    <div class="services-grid">
+
+      <div class="service-card fade-up">
+        <h3>Starter</h3>
+        <h2>$499 / month</h2>
+        <p>Basic automation & analytics</p>
+      </div>
+
+      <div class="service-card fade-up" style="border:2px solid #00ff9c;">
+        <h3>Business</h3>
+        <h2>$1499 / month</h2>
+        <p>Advanced AI workflows & integrations</p>
+      </div>
+
+      <div class="service-card fade-up">
+        <h3>Enterprise</h3>
+        <h2>Custom Pricing</h2>
+        <p>Full customization & priority support</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+{% endcomment %}
+<!-- TESTIMONIAL -->
+<section class="home-dark-section">
+  <div class="section-container fade-up">
+
+    <h2 class="section-title">Client Success Story</h2>
+
+    <div class="why-card" style="max-width:800px;margin:auto;text-align:center;">
+      <p>
+        “{{ agent.name }} reduced our manual workload by 60% and improved operational efficiency significantly.”
+      </p>
+      <strong>— Enterprise Client</strong>
+    </div>
+
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="home-cta fade-up">
+  <h2>Deploy {{ agent.name }} Today</h2>
+  <p>Automate workflows, boost productivity and scale with intelligent AI.</p>
+  <a href="{% url 'contact' %}" class="btn-glow">
+    Get Started
+  </a>
+</section>
+
+{% endblock %}

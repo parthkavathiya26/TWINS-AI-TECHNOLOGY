@@ -1,0 +1,207 @@
+{% extends "public/base.html" %}
+{% load static %}
+
+{% block title %}Cookie Policy | TWINS AI TECHNOLOGY{% endblock %}
+
+
+{% block meta_description %}
+Read the Cookie Policy of TWINS AI Technology explaining how we use cookies, tracking technologies and analytics tools in compliance with global data protection standards.
+{% endblock %}
+
+{% block content %}
+
+<!-- ================= HERO WITH IMAGE ================= -->
+<section class="home-section">
+  <div class="section-container company-intro">
+
+    <!-- LEFT IMAGE -->
+    <div style="flex:1; min-width:320px;">
+      <img src="{% static 'images/legal/cookie-policy.jpg' %}"
+           alt="Website Cookies and Data Tracking Policy – Twins AI Technology"
+           style="width:100%; border-radius:20px;">
+    </div>
+
+    <!-- RIGHT CONTENT -->
+    <div style="flex:1; min-width:320px;">
+      <h1>Cookie Policy – TWINS AI Technology</h1>
+<p style="opacity:.7; font-size:14px;">
+Last Updated: February 2026
+</p>
+      <p>
+<strong>Twins AI Technology</strong> uses cookies and similar tracking technologies
+to enhance user experience, improve website performance and maintain
+enterprise-grade digital security.
+</p>
+
+<p>
+This Cookie Policy explains how Twins AI Technology collects,
+stores and processes cookie-based data when you access our website.
+</p>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= WHAT ARE COOKIES ================= -->
+<section class="home-dark-section">
+  <div class="section-container">
+
+    <h2 class="section-title">1. What Are Cookies?</h2>
+
+    <p style="max-width:900px; margin:auto; text-align:center;">
+      Cookies are small text files stored on your device when you visit a website.
+      They help improve browsing experience, remember preferences and
+      provide insights into website performance and usage patterns.
+    </p>
+
+  </div>
+</section>
+
+<!-- ================= TYPES OF COOKIES ================= -->
+<section class="home-section">
+  <div class="section-container">
+
+    <h2 class="section-title">2. Types of Cookies We Use</h2>
+
+    <div class="why-grid">
+
+      <div class="why-card">
+        <h3>Essential Cookies</h3>
+        <p>
+          Required for website functionality including navigation,
+          secure access and form submissions.
+        </p>
+      </div>
+
+      <div class="why-card">
+        <h3>Performance Cookies</h3>
+        <p>
+          Help us understand how visitors interact with our website
+          to improve speed, usability and user experience.
+        </p>
+      </div>
+
+      <div class="why-card">
+        <h3>Analytics Cookies</h3>
+        <p>
+          Provide insights into traffic patterns and engagement
+          to enhance enterprise-level digital optimization.
+        </p>
+      </div>
+
+      <div class="why-card">
+        <h3>Functional Cookies</h3>
+        <p>
+          Remember user preferences and settings for a
+          personalized browsing experience.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= HOW WE USE COOKIES ================= -->
+<section class="home-dark-section">
+  <div class="section-container company-intro">
+
+    <div style="flex:1; min-width:320px;">
+      <h2>3. How We Use Cookies</h2>
+
+      <p>
+        We use cookies to enhance security, optimize website performance,
+        analyze visitor behavior and improve enterprise-level digital services.
+      </p>
+
+      <ul class="why-list">
+        <li>✔ Improve website speed & responsiveness</li>
+        <li>✔ Enhance security and prevent misuse</li>
+        <li>✔ Analyze user engagement trends</li>
+        <li>✔ Optimize enterprise digital experience</li>
+      </ul>
+
+    </div>
+
+    <div style="flex:1; min-width:320px;">
+      <img src="{% static 'images/legal/cookie-analytics.jpg' %}"
+           alt="Website Analytics and Cookie Tracking Dashboard"
+           style="width:100%; border-radius:20px;">
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= MANAGING COOKIES ================= -->
+<section class="home-section">
+  <div class="section-container">
+
+    <h2 class="section-title">4. Managing & Disabling Cookies</h2>
+
+    <p style="max-width:900px; margin:auto; text-align:center;">
+      You can control or disable cookies through your browser settings.
+      However, disabling essential cookies may affect website functionality
+      and performance.
+    </p>
+
+  </div>
+</section>
+<section class="home-section">
+  <div class="section-container">
+    <h2 class="section-title">6. GDPR & Data Protection Compliance</h2>
+
+    <p style="max-width:900px;margin:auto;text-align:center;">
+      Twins AI Technology aligns its cookie usage practices with
+      global data protection regulations including GDPR (General Data Protection Regulation)
+      and responsible data processing standards.
+      Users may request access, correction or deletion of their personal data
+      in accordance with applicable laws.
+    </p>
+  </div>
+</section>
+<!-- ================= THIRD PARTY COOKIES ================= -->
+<section class="home-dark-section">
+  <div class="section-container">
+
+    <h2 class="section-title">5. Third-Party Services</h2>
+
+    <p style="max-width:900px; margin:auto; text-align:center;">
+      We may use trusted third-party tools for analytics,
+      hosting and performance monitoring. These services comply
+      with global data protection and enterprise security standards.
+    </p>
+<p>These services comply with global data protection and enterprise security standards.
+For more information, please review our 
+<a href="{% url 'privacy_policy' %}">Privacy Policy</a>
+and <a href="{% url 'terms' %}">Terms & Conditions</a>.</p>
+  </div>
+</section>
+
+<!-- ================= FINAL CTA ================= -->
+<section class="home-cta">
+  <div class="section-container">
+
+    <h2>Questions About Our Cookie Policy?</h2>
+
+    <p style="max-width:700px; margin:auto;">
+      If you have any concerns regarding cookies or data privacy,
+      feel free to contact our team for clarification.
+    </p>
+
+    <a href="{% url 'contact' %}" class="btn-primary">
+      Contact Us →
+    </a>
+
+  </div>
+</section>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "name": "Cookie Policy - Twins AI Technology",
+ "url": "https://twinsaitech.com/cookie-policy/",
+ "description": "Cookie Policy explaining how Twins AI Technology uses cookies and tracking technologies."
+}
+</script>
+{% endblock %}

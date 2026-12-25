@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+  <url>
+    <loc>https://yourdomain.com/</loc>
+  </url>
+
+  <url>
+    <loc>https://yourdomain.com/services/</loc>
+  </url>
+
+  <url>
+    <loc>https://yourdomain.com/industries/</loc>
+  </url>
+
+  {% for industry in industries %}
+  <url>
+    <loc>https://yourdomain.com/industries/{{ industry.slug }}/</loc>
+  </url>
+  {% endfor %}
+
+</urlset>

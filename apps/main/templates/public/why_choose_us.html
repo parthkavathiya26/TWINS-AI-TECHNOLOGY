@@ -1,0 +1,272 @@
+{% extends "public/base.html" %}
+{% load static %}
+
+{% block title %}Why Choose Twins AI Technology | Leading Enterprise AI Development Company{% endblock %}
+
+{% block meta_description %}
+Discover why businesses choose Twins AI Technology as their enterprise AI development partner. We deliver scalable AI automation, secure cloud architecture and measurable ROI-driven digital transformation solutions.
+{% endblock %}
+
+{% block content %}
+
+<!-- ================= HERO ================= -->
+<section class="detail-hero">
+  <div class="section-container fade-up">
+    <h1 class="detail-title">
+Why Choose Twins AI Technology as Your Enterprise AI Development Partner
+</h1>
+    <p class="detail-subtitle">
+A trusted enterprise AI development company delivering scalable AI automation,
+secure cloud-native systems and measurable business growth.
+</p>
+  </div>
+</section>
+
+<!-- ================= INTRO WITH IMAGE ================= -->
+<section class="home-section">
+  <div class="section-container">
+    <div class="company-intro">
+
+      <!-- LEFT IMAGE -->
+      <div style="flex:1; min-width:320px;">
+        <img src="{% static 'images/whychoose/enterprise-ai-office.jpg' %}"
+             alt="Enterprise AI Development Office – Twins AI Technology"
+             style="width:100%; border-radius:20px;">
+      </div>
+
+      <!-- RIGHT CONTENT -->
+      <div style="flex:1; min-width:320px;">
+        <h2>Engineering Intelligent Enterprise Systems</h2>
+
+       <p>
+<strong>Twins AI Technology</strong> is a leading enterprise AI development company
+specializing in artificial intelligence solutions, automation systems and scalable
+cloud-native architecture. We help organizations modernize operations,
+optimize workflows and unlock data-driven decision making.
+</p>
+
+<p>
+Our AI-first approach ensures secure, high-performance enterprise systems
+designed for long-term scalability and measurable return on investment.
+</p>
+
+        <a href="{% url 'contact' %}" class="btn-primary">
+          Start Enterprise Consultation →
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= CORE DIFFERENTIATORS ================= -->
+<div class="why-grid">
+  {% for item in features %}
+  <div class="why-card fade-up">
+
+    <div style="font-size:40px; margin-bottom:15px;">
+      {{ item.icon }}
+    </div>
+
+    <h3>{{ item.title }}</h3>
+
+    <p>
+      {{ item.description }}
+    </p>
+
+  </div>
+  {% empty %}
+  <p style="text-align:center;">No data added yet.</p>
+  {% endfor %}
+</div>
+
+
+
+<!-- ================= BUSINESS IMPACT ================= -->
+<section class="home-section">
+  <div class="section-container">
+
+    <h2 class="section-title">Strategic Business Impact</h2>
+
+    <div class="impact-grid">
+
+      <div class="why-card">
+        <h3>Operational Efficiency</h3>
+        <p>Automation reduces manual workload by up to 40%.</p>
+      </div>
+
+      <div class="why-card">
+        <h3>Revenue Acceleration</h3>
+        <p>AI insights unlock predictive growth opportunities.</p>
+      </div>
+
+      <div class="why-card">
+        <h3>Enterprise Reliability</h3>
+        <p>Secure, stable and performance-optimized architecture.</p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= IMPACT METRICS ================= -->
+<section class="metrics-section">
+  <div class="section-container">
+
+    <h2 class="section-title">Proven Business Results</h2>
+
+    <div class="metrics-grid">
+
+      <div class="metric-card">
+        <h3 class="metric-number">50+</h3>
+        <p>AI Projects Delivered</p>
+      </div>
+
+      <div class="metric-card">
+        <h3 class="metric-number">98%</h3>
+        <p>Client Satisfaction</p>
+      </div>
+
+      <div class="metric-card">
+        <h3 class="metric-number">35%</h3>
+        <p>Average ROI Growth</p>
+      </div>
+
+      <div class="metric-card">
+        <h3 class="metric-number">10+</h3>
+        <p>Industries Served</p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= PROCESS WITH IMAGE ================= -->
+<section class="home-section">
+  <div class="section-container">
+    <div class="company-intro">
+
+      <!-- LEFT CONTENT -->
+      <div style="flex:1; min-width:320px;">
+        <h2>Our Enterprise Delivery Framework</h2>
+
+        <ul style="margin-top:20px; line-height:2;">
+          <li>✔ Strategic Discovery & Industry Research</li>
+          <li>✔ AI‑Driven Architecture Planning</li>
+          <li>✔ Secure Development & Testing</li>
+          <li>✔ Cloud Deployment & Monitoring</li>
+          <li>✔ Continuous Optimization & Scaling</li>
+        </ul>
+
+        <p style="margin-top:20px;">
+          Our structured methodology ensures high performance,
+          reliability and long-term scalability.
+        </p>
+      </div>
+
+      <!-- RIGHT IMAGE -->
+      <div style="flex:1; min-width:320px;">
+        <img src="{% static 'images/whychoose/ai-strategy-meeting.jpg' %}"
+             
+alt="Enterprise AI Strategy Planning Meeting"
+             style="width:100%; border-radius:20px;">
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= ENTERPRISE TRUST ================= -->
+<section class="home-dark-section">
+  <div class="section-container">
+
+    <h2 class="section-title">Trusted by Forward-Thinking Businesses</h2>
+
+    <p style="text-align:center; max-width:800px; margin:auto;">
+      From startups to global enterprises, organizations trust TWINS AI TECHNOLOGY
+      to build scalable, intelligent and future-ready digital platforms.
+    </p>
+
+  </div>
+</section>
+
+<section class="home-dark-section">
+  <div class="section-container">
+
+    <h2 class="section-title">Frequently Asked Questions</h2>
+
+    <div class="why-grid">
+
+      <div class="why-card">
+        <h3>Why should businesses choose Twins AI Technology?</h3>
+        <p>
+        Businesses choose Twins AI Technology for our enterprise AI expertise,
+        scalable automation systems and measurable ROI-driven solutions.
+        </p>
+      </div>
+
+      <div class="why-card">
+        <h3>Do you provide custom enterprise AI solutions?</h3>
+        <p>
+        Yes, we design fully customized AI systems tailored to industry-specific
+        requirements, compliance standards and performance goals.
+        </p>
+      </div>
+
+      <div class="why-card">
+        <h3>What makes your AI development approach different?</h3>
+        <p>
+        Our AI-first architecture, cloud-native infrastructure and
+        structured delivery framework ensure scalable and secure solutions.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+<section class="home-section">
+  <div class="section-container">
+    <h2 class="section-title">Our Competitive Advantage</h2>
+
+    <p style="max-width:900px;margin:auto;text-align:center;">
+      Unlike traditional software companies, Twins AI Technology embeds
+      artificial intelligence at the core of every system. Our enterprise
+      AI solutions are designed for automation, predictive analytics,
+      operational optimization and global scalability.
+    </p>
+  </div>
+</section>
+<!-- ================= FINAL CTA ================= -->
+<section class="home-cta">
+  <div class="section-container">
+
+    <h2>Partner With a High‑Performance AI Company</h2>
+
+    <p style="max-width:700px; margin:auto;">
+      Transform your operations with secure, scalable and AI-powered
+      enterprise systems built for measurable business success.
+    </p>
+
+    <a href="{% url 'contact' %}" class="btn-glow">
+      Schedule Free Strategy Call →
+    </a>
+
+  </div>
+</section>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Service",
+ "name": "Enterprise AI Development Services",
+ "provider": {
+   "@type": "Organization",
+   "name": "Twins AI Technology",
+   "url": "https://twinsaitech.com"
+ },
+ "description": "Enterprise AI development partner delivering automation systems, AI agents and scalable cloud-native infrastructure."
+}
+</script>
+{% endblock %}

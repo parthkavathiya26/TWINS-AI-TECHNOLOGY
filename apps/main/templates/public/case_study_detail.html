@@ -1,0 +1,97 @@
+{% extends "public/base.html" %}
+{% load static %}
+
+{% block title %}
+{{ case.title }} | Case Study | TWINS AI TECHNOLOGY
+{% endblock %}
+
+{% block meta_description %}
+{{ case.problem|truncatechars:160 }}
+{% endblock %}
+
+{% block content %}
+
+<!-- ================= HERO ================= -->
+<section class="detail-hero">
+    <div class="section-container fade-up">
+
+        <span class="service-tag">
+            Case Study
+        </span>
+
+        <h1 class="detail-title">
+            {{ case.title }}
+        </h1>
+
+        {% if case.industry %}
+        <p class="detail-subtitle">
+            Industry: {{ case.industry.name }}
+        </p>
+        {% endif %}
+
+    </div>
+</section>
+
+<!-- ================= IMAGE ================= -->
+{% if case.featured_image %}
+<section class="service-detail-content">
+    <div class="section-container fade-up">
+        <img src="{{ case.featured_image.url }}" 
+             alt="{{ case.title }}" 
+             style="width:100%; border-radius:12px;">
+    </div>
+</section>
+{% endif %}
+
+<!-- ================= PROBLEM ================= -->
+<section class="service-detail-content">
+    <div class="section-container fade-up">
+        <h2>Challenge</h2>
+        <p>{{ case.problem }}</p>
+    </div>
+</section>
+
+<!-- ================= SOLUTION ================= -->
+<section class="home-dark-section">
+    <div class="section-container fade-up">
+        <h2>Our Solution</h2>
+        <p>{{ case.solution }}</p>
+    </div>
+</section>
+
+<!-- ================= RESULTS ================= -->
+<section class="service-detail-content">
+    <div class="section-container fade-up">
+        <h2>Results Achieved</h2>
+        <p>{{ case.results }}</p>
+    </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="home-cta fade-up">
+    <h2>Want Similar Results?</h2>
+    <p>Let’s transform your business with intelligent AI systems.</p>
+    <a href="{% url 'contact' %}" class="btn-primary">
+        Book Strategy Call
+    </a>
+</section>
+
+<!-- ================= SCHEMA ================= -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "{{ case.title }}",
+  "description": "{{ case.problem|truncatechars:160 }}",
+  "author": {
+    "@type": "Organization",
+    "name": "TWINS AI TECHNOLOGY"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TWINS AI TECHNOLOGY"
+  }
+}
+</script>
+
+{% endblock %}

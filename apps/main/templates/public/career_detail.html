@@ -1,0 +1,52 @@
+{% extends "public/base.html" %}
+
+{% block title %}{{ career.title }} | Careers at TWINS AI{% endblock %}
+
+{% block content %}
+
+<section class="service-detail-hero">
+    <div class="section-container fade-up">
+        <span class="service-tag">Now Hiring</span>
+        <h1>{{ career.title }}</h1>
+        <p class="service-subtitle">
+            {{ career.location|default:"Remote / India" }} • {{ career.job_type|default:"Full Time" }}
+        </p>
+    </div>
+</section>
+
+<section class="service-detail-content">
+    <div class="section-container">
+
+        <!-- JOB OVERVIEW -->
+        <div class="fade-up">
+            <h2>Job Overview</h2>
+            <div class="job-overview-card">
+                {{ career.description|safe }}
+            </div>
+        </div>
+
+        <!-- RESPONSIBILITIES -->
+        <div class="service-features fade-up">
+            <h2>Key Responsibilities</h2>
+            <div class="features-grid">
+                <div class="feature-card">✔ Build scalable & secure systems</div>
+                <div class="feature-card">✔ Collaborate with cross‑functional teams</div>
+                <div class="feature-card">✔ Follow clean code & enterprise standards</div>
+                <div class="feature-card">✔ Deliver production‑ready solutions</div>
+            </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="service-detail-cta fade-up">
+            <h3>Ready to Apply?</h3>
+            <p>Submit your application and grow your career with TWINS AI.</p>
+
+            <a href="{% url 'career_apply' career.slug %}" class="cta-btn">
+                Apply Now →
+            </a>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

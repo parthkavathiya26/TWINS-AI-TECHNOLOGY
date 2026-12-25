@@ -1,0 +1,283 @@
+{% extends "public/base.html" %}
+{% load static %}
+
+{% block title %}AI Careers  | Enterprise AI Jobs at Twins AI Technology{% endblock %}
+
+
+{% block meta_description %}
+Explore AI careers in India at Twins AI Technology. Apply for enterprise AI engineer jobs, machine learning roles and remote AI development positions.
+{% endblock %}
+{% block content %}
+
+<!-- ================= HERO ================= -->
+<section class="detail-hero">
+  <div class="section-container fade-up">
+    <h1 class="detail-title">
+AI Careers at Twins AI Technology – Enterprise AI Jobs 
+</h1>
+   <p class="detail-subtitle">
+Join a fast-growing enterprise AI company building automation systems,
+machine learning platforms and scalable cloud-native digital products.
+</p>
+  </div>
+</section>
+
+<!-- ================= INTRO WITH IMAGE ================= -->
+<section class="home-section">
+  <div class="section-container company-intro">
+
+    <!-- LEFT IMAGE -->
+    <div style="flex:1; min-width:320px;">
+      <img src="{% static 'images/careers/ai-team-office.jpg' %}"
+           alt="AI Engineering Team at Twins AI Technology – Enterprise AI Careers"
+           style="width:100%; border-radius:20px;">
+    </div>
+
+    <!-- RIGHT CONTENT -->
+    <div style="flex:1; min-width:320px;">
+      <h2>Build High‑Impact AI Systems</h2>
+
+      <p>
+At <strong>Twins AI Technology</strong>, we offer exciting AI career opportunities
+for engineers, data scientists and product innovators passionate about
+enterprise AI development, automation systems and SaaS platforms.
+</p>
+
+<p>
+Whether you are looking for AI engineer jobs in India, machine learning roles
+or remote AI development positions, our high-performance culture provides
+accelerated growth and real-world enterprise exposure.
+</p>
+
+
+      <a href="#open-roles" class="btn-primary">
+        Explore Open Positions →
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= WHY JOIN ================= -->
+<section class="home-dark-section">
+  <div class="section-container">
+
+    <h2 class="section-title">Why Join TWINS AI TECHNOLOGY?</h2>
+
+    <div class="why-grid">
+
+      <div class="why-card">
+        <h3>🚀 Real Enterprise AI Projects</h3>
+        <p>Work on production AI systems used by global businesses.</p>
+      </div>
+
+      <div class="why-card">
+        <h3>📈 Accelerated Career Growth</h3>
+        <p>Leadership exposure and ownership-driven environment.</p>
+      </div>
+
+      <div class="why-card">
+        <h3>🌍 Global Client Exposure</h3>
+        <p>Collaborate with international startups & enterprises.</p>
+      </div>
+
+      <div class="why-card">
+        <h3>🧠 Continuous Learning</h3>
+        <p>AI research, certifications and upskilling support.</p>
+      </div>
+
+      <div class="why-card">
+        <h3>💻 Modern Tech Stack</h3>
+        <p>Cloud-native systems, DevOps and AI-first architecture.</p>
+      </div>
+
+      <div class="why-card">
+        <h3>🏡 Flexible Work Culture</h3>
+        <p>Remote-first, performance-focused work environment.</p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= OPEN POSITIONS ================= -->
+<section class="home-section" id="open-roles">
+  <div class="section-container">
+
+    <h2 class="section-title">Current Opportunities</h2>
+
+    <div class="careers-grid">
+
+      {% for career in careers %}
+      <div class="career-card fade-up">
+
+        <div class="career-icon">💼</div>
+
+        <h3>{{ career.title }}</h3>
+
+        <p style="opacity:0.8;">
+          {{ career.location|default:"Remote / India" }} •
+          {{ career.job_type|default:"Full Time" }}
+        </p>
+
+        <p>
+          {{ career.short_description|default:"Work on enterprise AI systems, scalable SaaS platforms and cloud-native digital infrastructure." }}
+        </p>
+
+        <a href="{% url 'career_detail' career.slug %}" class="service-cta">
+          View Role →
+        </a>
+
+      </div>
+      {% empty %}
+      <div class="career-card">
+        <h3>No Open Roles Right Now</h3>
+        <p>We are growing rapidly. Share your resume and we will contact you.</p>
+      </div>
+      {% endfor %}
+
+    </div>
+
+  </div>
+</section>
+
+<section class="home-dark-section">
+  <div class="section-container">
+    <h2 class="section-title">Grow Your Career in Enterprise AI</h2>
+
+    <p style="max-width:900px;margin:auto;text-align:center;">
+      As a leading AI development company in India, Twins AI Technology
+      provides hands-on experience in enterprise automation,
+      machine learning systems and cloud-native product engineering.
+      Our team members work on high-impact projects shaping
+      the future of artificial intelligence.
+    </p>
+  </div>
+</section>
+
+<!-- ================= HIRING PROCESS ================= -->
+<section class="services-section">
+  <div class="section-container">
+
+    <h2 class="section-title">Our Hiring Process</h2>
+
+    <div class="features-grid">
+
+      <div class="feature-card">
+        <h3>1️⃣ Application Review</h3>
+        <p>We evaluate technical expertise and problem-solving ability.</p>
+      </div>
+
+      <div class="feature-card">
+        <h3>2️⃣ Technical Interview</h3>
+        <p>Architecture discussion, scalability thinking and coding skills.</p>
+      </div>
+
+      <div class="feature-card">
+        <h3>3️⃣ Strategic Round</h3>
+        <p>Business understanding and ownership mindset evaluation.</p>
+      </div>
+
+      <div class="feature-card">
+        <h3>4️⃣ Offer & Onboarding</h3>
+        <p>Smooth onboarding into high-performance AI teams.</p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= CULTURE WITH IMAGE ================= -->
+<section class="home-dark-section">
+  <div class="section-container company-intro">
+
+    <!-- LEFT CONTENT -->
+    <div style="flex:1; min-width:320px;">
+      <h2>Life at TWINS AI TECHNOLOGY</h2>
+
+      <p>
+        Innovation thrives in collaborative environments. Our teams solve
+        complex enterprise challenges while maintaining a culture of transparency,
+        experimentation and continuous improvement.
+      </p>
+
+      <p>
+        Whether you are an AI engineer, cloud architect or product strategist,
+        you will contribute to meaningful transformation projects.
+      </p>
+    </div>
+
+    <!-- RIGHT IMAGE -->
+    <div style="flex:1; min-width:320px;">
+      <img src="{% static 'images/careers/ai-office-culture.jpg' %}"
+           alt="Work Culture at Twins AI Technology AI Company"
+           style="width:100%; border-radius:20px;">
+    </div>
+
+  </div>
+</section>
+<section class="home-section">
+  <div class="section-container">
+
+    <h2 class="section-title">Frequently Asked Questions</h2>
+
+    <div class="why-grid">
+
+      <div class="why-card">
+        <h3>How can I apply for AI jobs at Twins AI Technology?</h3>
+        <p>
+        You can explore current openings on this page and apply directly
+        through our online application form.
+        </p>
+      </div>
+
+      <div class="why-card">
+        <h3>Do you offer remote AI jobs?</h3>
+        <p>
+        Yes, we provide remote and hybrid AI engineering opportunities
+        depending on the role and project requirements.
+        </p>
+      </div>
+
+      <div class="why-card">
+        <h3>What skills are required for AI engineer roles?</h3>
+        <p>
+        We look for strong fundamentals in machine learning, Python,
+        cloud infrastructure and scalable system architecture.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+<!-- ================= FINAL CTA ================= -->
+<section class="home-cta">
+  <div class="section-container">
+
+    <h2>Ready to Shape the Future of AI?</h2>
+
+    <p style="max-width:700px;margin:auto;">
+      Join a fast-growing enterprise AI company and build systems
+      that power tomorrow’s businesses.
+    </p>
+
+    <a href="{% url 'contact' %}" class="btn-primary">
+      Apply Now →
+    </a>
+
+  </div>
+</section>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Organization",
+ "name": "Twins AI Technology",
+ "url": "https://twinsaitech.com",
+ "sameAs": ["https://www.linkedin.com/company/twinsaitech"],
+ "description": "Enterprise AI Development Company offering AI engineering and machine learning career opportunities in India."
+}
+</script>
+{% endblock %}

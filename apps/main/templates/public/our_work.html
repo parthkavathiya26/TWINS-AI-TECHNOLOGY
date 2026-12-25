@@ -1,0 +1,67 @@
+{% extends "public/base.html" %}
+{% load static %}
+
+{% block title %}Industries We Serve | TWINS AI TECHNOLOGY{% endblock %}
+
+{% block meta_description %}
+Explore AI-powered industry solutions by TWINS AI TECHNOLOGY. We build scalable, secure and automation-driven systems for modern industries.
+{% endblock %}
+
+{% block content %}
+
+<!-- ================= HERO ================= -->
+<section class="detail-hero">
+    <div class="section-container fade-up">
+        <h1 class="detail-title">Industries We Serve</h1>
+        <p class="detail-subtitle">
+            AI-powered digital transformation tailored for industry-specific challenges.
+        </p>
+    </div>
+</section>
+
+<!-- ================= INDUSTRIES ================= -->
+<section class="services-section">
+    <div class="section-container">
+
+        <div class="services-grid">
+
+            {% for industry in industries %}
+            <div class="service-card fade-up">
+
+                <!-- ICON -->
+                <div class="icon-circle">
+                    {% if industry.icon %}
+                        <img src="{{ industry.icon.url }}" alt="{{ industry.name }}" style="width:40px;">
+                    {% else %}
+                        🏭
+                    {% endif %}
+                </div>
+
+                <!-- TITLE FIX -->
+                <h3 class="industry-title">
+                    {{ industry.name|default:"Industry Name" }}
+                </h3>
+
+                <!-- DESCRIPTION -->
+                <p class="industry-desc">
+                    {{ industry.short_description|default:"AI‑driven digital solutions designed for this industry." }}
+                </p>
+
+                <!-- CTA -->
+                {% if industry.slug %}
+                <a href="{% url 'industry_detail' industry.slug %}" class="service-cta">
+                    Explore Industry →
+                </a>
+                {% endif %}
+
+            </div>
+            {% empty %}
+                <p style="text-align:center;">No industries added yet.</p>
+            {% endfor %}
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

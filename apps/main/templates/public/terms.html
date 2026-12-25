@@ -1,0 +1,191 @@
+{% extends "public/base.html" %}
+{% load static %}
+
+{% block title %}Terms & Conditions | Enterprise AI Services Agreement | TWINS AI Technology{% endblock %}
+
+
+{% block meta_description %}
+Review the official Terms & Conditions of TWINS AI Technology governing enterprise AI services, SaaS platforms, automation systems and website usage.
+{% endblock %}
+{% block content %}
+
+<!-- ================= HERO SECTION ================= -->
+<section class="home-section">
+  <div class="section-container company-intro">
+
+    <!-- LEFT CONTENT -->
+    <div style="flex:1; min-width:320px;">
+      <h1>Terms & Conditions of TWINS AI Technology</h1>
+
+      <p>
+       These Terms & Conditions govern your use of the TWINS AI TECHNOLOGY website
+and our <a href="{% url 'services' %}">enterprise AI services</a>,
+automation platforms and digital transformation solutions.
+      </p>
+
+      <p>
+        By accessing our website or engaging with our services, you agree 
+        to comply with these legally binding terms.
+      </p>
+<p>
+For information on how we handle personal data, please review our
+<a href="{% url 'privacy_policy' %}">Privacy Policy</a>.</p>
+    </div>
+
+    <!-- RIGHT IMAGE -->
+    <div style="flex:1; min-width:320px;">
+      <img src="{% static 'images/legal/enterprise-legal.jpg' %}"
+           alt="Enterprise Legal Agreement"
+           style="width:100%; border-radius:20px;">
+    </div>
+
+  </div>
+</section>
+<p style="opacity:0.7; font-size:14px;">
+Last Updated: February 2026
+</p>
+<!-- ================= TERMS CONTENT ================= -->
+<section class="home-dark-section">
+  <div class="section-container">
+
+    <h2 class="section-title">Website Usage & Legal Framework</h2>
+
+    <div class="why-grid">
+
+      <div class="why-card">
+        <h3>1. Use of Website</h3>
+        <p>
+          By accessing this website, you agree to use it only for lawful purposes.
+          You must not misuse, disrupt or attempt unauthorized access to our systems.
+        </p>
+      </div>
+
+      <div class="why-card">
+        <h3>2. Intellectual Property Rights</h3>
+        <p>
+          All content including logos, branding, AI frameworks, designs, code,
+          and documentation are the intellectual property of TWINS AI TECHNOLOGY
+          unless otherwise stated.
+        </p>
+      </div>
+
+      <div class="why-card">
+        <h3>3. Service Agreements</h3>
+        <p>
+          Any enterprise project engagement will be governed by a separate
+          written agreement defining scope, pricing, delivery terms and confidentiality.
+        </p>
+      </div>
+
+      <div class="why-card">
+        <h3>4. Confidentiality</h3>
+        <p>
+          We maintain strict confidentiality of client data and proprietary
+          business information shared during consultations or project execution.
+        </p>
+      </div>
+
+      <div class="why-card">
+        <h3>5. Limitation of Liability</h3>
+        <p>
+          TWINS AI TECHNOLOGY shall not be liable for indirect, incidental,
+          special or consequential damages arising from website use or service delivery.
+        </p>
+      </div>
+
+      <div class="why-card">
+        <h3>6. Third‑Party Tools</h3>
+        <p>
+          Our services may integrate third‑party cloud providers, analytics tools,
+          APIs and enterprise platforms governed by their respective policies.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= GOVERNING LAW ================= -->
+<section class="home-section">
+  <div class="section-container company-intro">
+
+    <!-- LEFT IMAGE -->
+    <div style="flex:1; min-width:320px;">
+      <img src="{% static 'images/legal/compliance-law.jpg' %}"
+           alt="Legal Compliance"
+           style="width:100%; border-radius:20px;">
+    </div>
+
+    <!-- RIGHT CONTENT -->
+    <div style="flex:1; min-width:320px;">
+
+      <h2>Governing Law & Jurisdiction</h2>
+
+      <p>
+        These Terms & Conditions are governed by the laws of India.
+        Any disputes arising from website usage or service agreements
+        shall be subject to the jurisdiction of Indian courts.
+      </p>
+
+      <p>
+        We reserve the right to update these terms at any time.
+        Continued use of our website indicates acceptance of any modifications.
+      </p>
+
+    </div>
+
+  </div>
+</section>
+<section class="home-dark-section">
+  <div class="section-container">
+    <h2 class="section-title">Frequently Asked Legal Questions</h2>
+
+    <div class="why-grid">
+
+      <div class="why-card">
+        <h3>Are these terms legally binding?</h3>
+        <p>Yes. By using our website or services, you agree to these legally binding Terms & Conditions.</p>
+      </div>
+
+      <div class="why-card">
+        <h3>Do enterprise projects require a separate contract?</h3>
+        <p>Yes. All enterprise AI and SaaS projects are governed by detailed service agreements.</p>
+      </div>
+
+      <div class="why-card">
+        <h3>Which jurisdiction governs disputes?</h3>
+        <p>All disputes are governed by the laws and courts of India.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+<!-- ================= FINAL CTA ================= -->
+<section class="home-cta">
+  <div class="section-container">
+
+    <h2>Questions About Our Terms?</h2>
+
+    <p style="max-width:700px;margin:auto;">
+      If you require clarification regarding our legal policies or enterprise agreements,
+      please contact our team directly.
+    </p>
+
+    <a href="mailto:info@twinsaitech.com?subject=Terms%20Inquiry"
+       class="btn-primary">
+       Contact Legal Team →
+    </a>
+
+  </div>
+</section>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Terms & Conditions",
+  "url": "https://twinsaitech.com/terms/",
+  "description": "Official Terms & Conditions governing enterprise AI services and website usage of TWINS AI Technology."
+}
+</script>
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends "public/base.html" %}
+{% load static %}
+
+{% block title %}
+{{ industry.title }} Industry Solutions | TWINS AI TECHNOLOGY
+{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="detail-hero">
+    <div class="section-container fade-up">
+
+        <span class="service-tag">Industry Solutions</span>
+
+        <!-- ✅ TITLE FIXED -->
+        <h1 class="detail-title">
+            {{ industry.title }}
+        </h1>
+
+        <p class="detail-subtitle">
+            {{ industry.short_description }}
+        </p>
+
+    </div>
+</section>
+
+<!-- OVERVIEW -->
+<section class="detail-content">
+    <div class="detail-container fade-up">
+
+        <h2>Industry Overview</h2>
+
+        <p>
+            {{ industry.description }}
+        </p>
+
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="home-cta">
+    <div class="section-container fade-up">
+
+        <h2>
+            Ready to Transform Your {{ industry.title }} Business?
+        </h2>
+
+        <p>
+            Let’s build scalable, AI-powered solutions tailored specifically for your industry.
+        </p>
+
+        <a href="{% url 'contact' %}" class="cta-btn">
+            Get Free Consultation
+        </a>
+
+    </div>
+</section>
+
+{% endblock %}

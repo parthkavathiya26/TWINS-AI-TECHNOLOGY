@@ -1,0 +1,29 @@
+{% extends "public/base.html" %}
+
+{% block title %}Application Submitted{% endblock %}
+
+{% block content %}
+
+<section class="contact-success-section">
+    <div class="container text-center">
+<div class="success-header">
+    <div class="check-box">
+        ✔
+    </div>
+    <h1>Application Submitted Successfully</h1>
+</div>
+
+<p class="success-text">
+    Thank you for applying for <strong>{{ career.title }}</strong>.
+    Our HR team will review your profile and contact you soon.
+</p>
+
+        <div class="success-buttons">
+            <a href="/" class="btn-primary">Back to Home</a>
+            <a href="/careers/" class="btn-secondary">View More Jobs</a>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

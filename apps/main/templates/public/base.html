@@ -1,0 +1,104 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0E1B36">
+  <script>document.documentElement.classList.remove('no-js')</script>
+
+  <!-- ===== SEO ===== -->
+  <title>{% block title %}Twins AI Technology | AI, Web & Software Development Company in India{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}Twins AI Technology builds AI agents, chatbots, CRM, ERP, SaaS and custom web platforms for startups and enterprises. Get a free consultation.{% endblock %}">
+  <meta name="keywords" content="{% block meta_keywords %}AI development company India, AI agents, chatbot development, CRM development, ERP software, SaaS development, web development company{% endblock %}">
+  <meta name="author" content="Twins AI Technology">
+  <meta name="robots" content="{% block robots %}index, follow, max-image-preview:large{% endblock %}">
+  <link rel="canonical" href="{% block canonical %}https://www.twinsaitech.com{{ request.path }}{% endblock %}">
+
+  <!-- ===== Open Graph / Twitter ===== -->
+  <meta property="og:site_name" content="Twins AI Technology">
+  <meta property="og:type" content="{% block og_type %}website{% endblock %}">
+  <meta property="og:title" content="{% block og_title %}Twins AI Technology | AI & Software Development{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}We build AI agents, SaaS, CRM, ERP and web platforms that help businesses grow.{% endblock %}">
+  <meta property="og:url" content="https://www.twinsaitech.com{{ request.path }}">
+  <meta property="og:image" content="{% block og_image %}https://www.twinsaitech.com{% static 'images/ai-hero.jpg' %}{% endblock %}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{% block tw_title %}Twins AI Technology{% endblock %}">
+  <meta name="twitter:description" content="AI agents, SaaS, CRM, ERP and web development for modern businesses.">
+
+  <!-- ===== Icons ===== -->
+  <link rel="icon" href="{% static 'images/favicon.jpg' %}">
+  <link rel="apple-touch-icon" href="{% static 'images/favicon.jpg' %}">
+
+  <!-- ===== Fonts (non-blocking) ===== -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+
+  <!-- ===== CSS ===== -->
+  <link rel="stylesheet" href="{% static 'css/main.css' %}">
+
+  <!-- ===== Structured data ===== -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.twinsaitech.com/#org",
+        "name": "Twins AI Technology",
+        "url": "https://www.twinsaitech.com/",
+        "logo": "https://www.twinsaitech.com{% static 'images/logo1.svg' %}",
+        "email": "info@twinsaitech.com",
+        "sameAs": ["https://www.linkedin.com/company/twins-ai-technology"],
+        "contactPoint": [{
+          "@type": "ContactPoint",
+          "telephone": "+91-9904589171",
+          "contactType": "sales",
+          "areaServed": "Worldwide",
+          "availableLanguage": ["English", "Hindi", "Gujarati"]
+        }]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://www.twinsaitech.com/#website",
+        "url": "https://www.twinsaitech.com/",
+        "name": "Twins AI Technology",
+        "publisher": {"@id": "https://www.twinsaitech.com/#org"}
+      }
+    ]
+  }
+  </script>
+  {% block extra_head %}{% endblock %}
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RQ16HQ0B71"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-RQ16HQ0B71');
+  </script>
+</head>
+
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  {% include 'public/includes/navbar.html' %}
+</header>
+
+<main id="main" class="app-wrapper">
+  {% block content %}{% endblock %}
+</main>
+
+{% include 'public/includes/footer.html' %}
+
+<!-- WhatsApp -->
+<a class="wa-float" href="https://wa.me/919904589171?text=Hi%20Twins%20AI%20Technology%2C%20I%20need%20a%20quote" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <img src="{% static 'images/whatsapp.svg' %}" alt="" width="28" height="28">
+</a>
+
+<script src="{% static 'js/main.js' %}" defer></script>
+</body>
+</html>

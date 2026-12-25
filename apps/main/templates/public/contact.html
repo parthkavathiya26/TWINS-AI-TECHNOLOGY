@@ -1,0 +1,270 @@
+{% extends "public/base.html" %}
+{% load static %}
+
+{% block title %}Contact Twins AI Technology | AI Consulting & Enterprise AI Development Company {% endblock %}
+
+
+{% block meta_description %}
+Contact Twins AI Technology for enterprise AI consulting, AI agent development, automation systems and SaaS platform engineering. Based in India, serving clients worldwide.
+{% endblock %}
+
+{% block content %}
+
+<!-- ================= HERO WITH IMAGE ================= -->
+<section class="home-section">
+  <div class="section-container company-intro">
+<h1 style="display:none;">
+Contact Twins AI Technology – Enterprise AI Consulting
+</h1>
+    <!-- LEFT CONTENT -->
+    <div style="flex:1; min-width:320px;">
+      <h2>Let’s Build Intelligent Enterprise Systems</h2>
+
+      <p>
+<strong>Twins AI Technology</strong> is a leading AI consulting company in India
+specializing in enterprise AI development, automation platforms,
+AI agent systems and scalable SaaS architecture.
+</p>
+
+<p>
+Whether you are a startup building an MVP or an enterprise
+implementing large-scale AI transformation, our team delivers
+secure, cloud-native and performance-driven digital systems.
+</p>
+
+      <a href="#contact-form" class="btn-primary">
+        Start Enterprise Consultation →
+      </a>
+    </div>
+
+    <!-- RIGHT IMAGE -->
+    <div style="flex:1; min-width:320px;">
+      <img src="{% static 'images/contact/ai-meeting.jpg' %}"
+           alt="Enterprise AI Consulting Strategy Meeting – Twins AI Technology"
+           style="width:100%; border-radius:20px;">
+    </div>
+
+  </div>
+</section>
+<!-- ================= CONTACT MAIN SECTION ================= -->
+<section class="home-section" id="contact-form">
+  <div class="section-container">
+
+    <div class="contact-grid">
+
+      <!-- LEFT INFO -->
+      <div class="contact-info">
+
+        <h3>Business Contact Details</h3>
+
+        <p>
+          📞 
+          <a href="tel:+919904589171" class="contact-link">
+            +91 99045 89171
+          </a>
+        </p>
+
+        <p>
+          📞 
+          <a href="tel:+919726314471" class="contact-link">
+            +91 97263 14471
+          </a>
+        </p>
+
+        <p>
+          ✉️ 
+          <a href="mailto:info@twinsaitech.com" class="contact-link">
+            info@twinsaitech.com
+          </a>
+        </p>
+
+        <p>
+          <strong>Location:</strong><br>
+          📍 Ahmedabad, Gujarat, India · Serving Clients Worldwide
+        </p>
+
+        <hr style="margin:25px 0; opacity:0.2;">
+
+        <h3>Enterprise Support Commitment</h3>
+
+        <p>
+          We typically respond within 24 business hours.
+          For urgent enterprise inquiries, please call directly.
+        </p>
+
+      </div>
+
+      <!-- RIGHT FORM -->
+      <div>
+
+        <h3 style="margin-bottom:20px;">Request Consultation</h3>
+
+        <form method="post" class="contact-form">
+          {% csrf_token %}
+
+          <input type="text" name="name" placeholder="Full Name" required>
+          <input type="email" name="email" placeholder="Business Email" required>
+          <input type="text" name="subject" placeholder="Project Type / Subject">
+
+          <textarea name="message" rows="6"
+            placeholder="Tell us about your project goals, timeline and requirements..."
+            required></textarea>
+
+          <button type="submit" class="btn-primary">
+            Send Message →
+          </button>
+        </form>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+<p>
+
+<!-- ================= WHY CONTACT US ================= -->
+<section class="home-dark-section">
+  <div class="section-container">
+
+    <h2 class="section-title">Why Businesses Contact TWINS AI TECHNOLOGY</h2>
+
+    <div class="why-grid">
+
+      <div class="why-card">
+        <h3>AI Strategy & Consulting</h3>
+        <p>Enterprise AI roadmap, automation planning and digital transformation advisory.</p>
+      </div>
+
+      <div class="why-card">
+        <h3>SaaS & Platform Development</h3>
+        <p>Scalable SaaS platforms designed for performance, security and growth.</p>
+      </div>
+
+      <div class="why-card">
+        <h3>Cloud & DevOps Engineering</h3>
+        <p>Secure infrastructure, CI/CD pipelines and high-availability systems.</p>
+      </div>
+
+      <div class="why-card">
+        <h3>Startup MVP Launch</h3>
+        <p>Rapid product development for founders building next-generation platforms.</p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+
+<!-- ================= ENTERPRISE IMAGE SECTION ================= -->
+<section class="home-dark-section">
+  <div class="section-container company-intro">
+
+    <!-- LEFT IMAGE -->
+    <div style="flex:1; min-width:320px;">
+      <img src="{% static 'images/contact/enterprise-office.jpg' %}"
+           alt="Twins AI Technology Enterprise AI Office India"
+           style="width:100%; border-radius:20px;">
+    </div>
+
+    <!-- RIGHT CONTENT -->
+    <div style="flex:1; min-width:320px;">
+      <h2>Global AI & Automation Experts</h2>
+
+      <p>
+        Our engineering team works with fintech, healthcare, logistics,
+        e-commerce and enterprise SaaS organizations worldwide.
+      </p>
+
+      <p>
+        We combine artificial intelligence, secure cloud infrastructure
+        and modern product engineering to deliver measurable ROI,
+        operational efficiency and long-term scalability.
+      </p>
+
+      <a href="tel:+919904589171" class="btn-glow">
+        Call Our AI Experts →
+      </a>
+    </div>
+
+  </div>
+</section>
+<section class="home-section">
+  <div class="section-container">
+
+    <h2 class="section-title">Frequently Asked Questions</h2>
+
+    <div class="why-grid">
+
+      <div class="why-card">
+        <h3>How do I contact Twins AI Technology?</h3>
+        <p>
+        You can call us directly, email info@twinsaitech.com
+        or submit the consultation form on this page.
+        </p>
+      </div>
+
+      <div class="why-card">
+        <h3>Do you provide AI consulting for startups?</h3>
+        <p>
+        Yes, we provide AI consulting, MVP development
+        and automation systems for startups and enterprises.
+        </p>
+      </div>
+
+      <div class="why-card">
+        <h3>Where is Twins AI Technology located?</h3>
+        <p>
+        We are based in India and serve clients globally.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+<!-- ================= FINAL CTA ================= -->
+<section class="home-cta">
+  <div class="section-container">
+
+    <h2>Ready to Transform Your Business With AI?</h2>
+
+    <p style="max-width:700px; margin:auto;">
+      Partner with TWINS AI TECHNOLOGY to build scalable,
+      secure and AI-powered digital ecosystems.
+    </p>
+
+    <a href="mailto:info@twinsaitech.com?subject=Enterprise%20AI%20Consultation"
+       class="btn-primary">
+       Schedule Free Strategy Call →
+    </a>
+<p style="font-size:13px; opacity:.7;">
+Your data is secure and will never be shared with third parties.
+</p>
+  </div>
+</section>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Organization",
+ "name": "Twins AI Technology",
+ "url": "https://twinsaitech.com",
+ "logo": "https://twinsaitech.com/static/images/logo.png",
+ "contactPoint": {
+   "@type": "ContactPoint",
+   "telephone": "+91-9904589171",
+   "contactType": "customer service",
+   "areaServed": "Worldwide",
+   "availableLanguage": ["English"]
+ },
+ "address": {
+   "@type": "PostalAddress",
+   "addressLocality": "Ahmedabad",
+   "addressRegion": "Gujarat",
+   "addressCountry": "India"
+ }
+}
+</script>
+{% endblock %}

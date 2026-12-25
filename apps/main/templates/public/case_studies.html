@@ -1,0 +1,204 @@
+{% extends "public/base.html" %}
+{% load static %}
+
+{% block title %}AI Case Studies & Enterprise AI Success Stories | TWINS AI Technology{% endblock %}
+
+{% block meta_description %}
+Explore real-world AI case studies and enterprise AI success stories delivered by TWINS AI Technology. Discover measurable ROI, automation impact and scalable digital transformation results.
+{% endblock %}
+
+{% block content %}
+
+<!-- ================= HERO ================= -->
+<section class="detail-hero">
+    <div class="section-container fade-up">
+        <h1 class="detail-title">
+AI Case Studies & Enterprise Digital Transformation Success Stories
+</h1>
+        <p class="detail-subtitle">
+Real-world AI implementation case studies showcasing intelligent automation,
+enterprise AI transformation and measurable business ROI.
+</p>
+    </div>
+</section>
+
+
+<!-- ================= INTRO WITH IMAGE (LIKE YOUR FORMAT) ================= -->
+<section class="home-section">
+    <div class="section-container case-intro">
+
+        <!-- LEFT IMAGE -->
+        <div class="case-intro-img">
+            <img src="{% static 'images/case-study/enterprise-ai.jpg' %}" alt="Enterprise AI Transformation Case Study – AI Automation Success Story">
+        </div>
+
+        <!-- RIGHT CONTENT -->
+        <div class="case-intro-content">
+            <h2>Driving Measurable Business Growth Through AI</h2>
+
+            <p>
+At <strong>TWINS AI Technology</strong>, we deliver enterprise AI solutions
+that generate measurable operational efficiency, revenue growth and digital transformation.
+Our AI case studies highlight real-world implementation of AI automation,
+machine learning systems and scalable cloud infrastructure.
+</p>
+
+<p>
+From fintech and healthcare to SaaS and enterprise platforms,
+our AI transformation projects demonstrate how intelligent automation
+drives competitive advantage and long-term scalability.
+</p>
+
+            <a href="{% url 'contact' %}" class="btn-primary">
+                Discuss Your Project →
+            </a>
+        </div>
+
+    </div>
+</section>
+
+
+
+<!-- ================= CASE STUDIES GRID ================= -->
+<section class="services-section">
+    <div class="section-container">
+
+        <h2 class="section-title fade-up">Featured Success Stories</h2>
+
+        <div class="services-grid">
+
+            {% for case in case_studies %}
+            <div class="service-card fade-up">
+
+               
+
+                <h3>{{ case.title }}</h3>
+
+                <p>
+                    {{ case.problem|truncatechars:140 }}
+                </p>
+
+                <div class="case-meta">
+                    {% if case.industry %}
+                        <span class="case-tag">Industry: {{ case.industry.name }}</span>
+                    {% endif %}
+                    {% if case.service %}
+                        <span class="case-tag">{{ case.service.title }}</span>
+                    {% endif %}
+                </div>
+
+                <a href="{% url 'case_study_detail' case.slug %}" class="service-cta">
+                    Read Full Case Study →
+                </a>
+
+            </div>
+            {% empty %}
+            <div class="no-data">
+                <h3>No Case Studies Yet</h3>
+                <p>We are preparing detailed transformation stories. Stay tuned.</p>
+            </div>
+            {% endfor %}
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ================= BUSINESS IMPACT SECTION ================= -->
+<section class="home-dark-section">
+    <div class="section-container">
+
+        <h2 class="section-title">Proven Enterprise Results</h2>
+
+        <div class="why-grid">
+
+            <div class="why-card">
+                <h3>40% Operational Efficiency</h3>
+                <p>
+                    AI automation reduced manual processes and improved execution speed.
+                </p>
+            </div>
+
+            <div class="why-card">
+                <h3>35% Revenue Increase</h3>
+                <p>
+                    Predictive analytics unlocked new growth opportunities.
+                </p>
+            </div>
+
+            <div class="why-card">
+                <h3>Enterprise Scalability</h3>
+                <p>
+                    Cloud-native systems built for global scale and security.
+                </p>
+            </div>
+
+            <div class="why-card">
+                <h3>AI-Driven Insights</h3>
+                <p>
+                    Real-time dashboards enabled data-driven executive decisions.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<section class="home-dark-section">
+  <div class="section-container">
+
+    <h2 class="section-title">Frequently Asked Questions</h2>
+
+    <div class="why-grid">
+
+      <div class="why-card">
+        <h3>What are AI case studies?</h3>
+        <p>
+        AI case studies showcase real-world AI implementation projects,
+        highlighting automation impact, business growth and measurable ROI.
+        </p>
+      </div>
+
+      <div class="why-card">
+        <h3>How does AI improve enterprise performance?</h3>
+        <p>
+        Enterprise AI improves operational efficiency, automates workflows,
+        enhances analytics and supports data-driven decision making.
+        </p>
+      </div>
+
+      <div class="why-card">
+        <h3>Can AI transformation increase revenue?</h3>
+        <p>
+        Yes, AI-powered automation and predictive analytics can improve
+        customer targeting, reduce costs and increase overall profitability.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= FINAL CTA ================= -->
+<section class="home-cta fade-up">
+    <h2>Ready to Become Our Next Success Story?</h2>
+    <p>Let’s design a scalable AI & automation roadmap tailored to your business.</p>
+    <a href="{% url 'contact' %}" class="btn-primary">
+        Start Your Enterprise Project →
+    </a>
+</section>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "CollectionPage",
+ "name": "AI Case Studies",
+ "description": "Enterprise AI case studies showcasing AI automation and digital transformation success stories.",
+ "publisher": {
+   "@type": "Organization",
+   "name": "TWINS AI Technology",
+   "url": "https://twinsaitech.com"
+ }
+}
+</script>
+{% endblock %}

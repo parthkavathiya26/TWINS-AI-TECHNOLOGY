@@ -1,0 +1,278 @@
+{% extends "public/base.html" %}
+{% load static %}
+
+{% block title %}Enterprise AI Blog | AI Insights, Automation & SaaS Trends 2026{% endblock %}
+
+{% block meta_description %}
+Explore the Enterprise AI Blog by Twins AI Technology featuring AI development insights, automation strategies, SaaS trends and digital transformation frameworks for modern businesses.
+{% endblock %}
+
+{% block content %}
+
+<!-- ================= HERO ================= -->
+<section class="detail-hero">
+    <div class="section-container fade-up">
+        <h1 class="detail-title">
+Enterprise AI Blog – Insights on AI Development, Automation & SaaS Growth
+</h1>
+        <p class="detail-subtitle">
+            Strategic intelligence for founders, CTOs and enterprise decision-makers.
+        </p>
+    </div>
+</section>
+
+<!-- ================= INTRO WITH IMAGE ================= -->
+<section class="home-section">
+  <div class="section-container company-intro">
+
+    <!-- LEFT IMAGE -->
+    <div style="flex:1; min-width:320px;">
+      <img src="{% static 'images/blog/ai-insights-hero.jpg' %}"
+           alt="Enterprise AI Blog Insights – Twins AI Technology"
+           style="border-radius:20px;">
+    </div>
+
+    <!-- RIGHT CONTENT -->
+    <div style="flex:1; min-width:320px;">
+
+      <h2>Thought Leadership in AI & Automation</h2>
+
+      <p>
+<strong>Twins AI Technology</strong> publishes expert-level insights on
+enterprise AI development, automation systems, AI agents,
+machine learning frameworks and scalable SaaS architecture.
+</p>
+
+<p>
+Our AI blog is designed for founders, CTOs and enterprise leaders
+seeking data-driven strategies for digital transformation,
+operational efficiency and long-term competitive advantage.
+</p>
+
+      <a href="{% url 'contact' %}" class="btn-primary">
+        Discuss Your AI Strategy →
+      </a>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= FEATURED ARTICLE ================= -->
+<section class="home-dark-section">
+  <div class="section-container">
+
+    <h2 class="section-title">Featured Insight</h2>
+
+    {% for blog in blogs|slice:":1" %}
+    <div class="company-intro">
+
+      <div style="flex:1; min-width:320px;">
+        {% if blog.image %}
+        <img src="{{ blog.image.url }}"
+             style="border-radius:20px;">
+        {% endif %}
+      </div>
+
+      <div style="flex:1; min-width:320px;">
+        <h3>{{ blog.title }}</h3>
+
+        <p>
+          {{ blog.short_description|truncatechars:220 }}
+        </p>
+
+        <a href="{% url 'blog_detail' blog.slug %}" class="btn-outline">
+          Read Full Article →
+        </a>
+      </div>
+
+    </div>
+    {% endfor %}
+
+  </div>
+</section>
+
+<!-- ================= BLOG GRID ================= -->
+<section class="home-section">
+  <div class="section-container">
+
+    <h2 class="section-title">Latest Enterprise Articles</h2>
+
+    <div class="blog-grid">
+
+  {% for blog in blogs %}
+  <div class="blog-card fade-up">
+
+    {% if blog.image %}
+    <div class="blog-image">
+      <img src="{{ blog.image.url }}" alt="{{ blog.title }}">
+    </div>
+    {% endif %}
+
+    <div class="blog-content">
+
+      <span class="blog-date">
+        {{ blog.created_at|date:"F d, Y" }}
+      </span>
+
+      <h3 class="blog-title">
+        <a href="{% url 'blog_detail' blog.slug %}">
+          {{ blog.title }}
+        </a>
+      </h3>
+
+      <p class="blog-description">
+        {{ blog.short_description|truncatechars:160 }}
+      </p>
+
+      <a href="{% url 'blog_detail' blog.slug %}" class="blog-read">
+        Read Full Article →
+      </a>
+
+    </div>
+
+  </div>
+  {% empty %}
+  <p style="text-align:center;">No blog posts published yet.</p>
+  {% endfor %}
+
+</div>
+<!-- ================= INDUSTRY IMPACT SECTION ================= -->
+<section class="home-dark-section">
+  <div class="section-container company-intro">
+
+    <!-- LEFT CONTENT -->
+    <div style="flex:1; min-width:320px;">
+      <h2>AI & Automation Trends 2026</h2>
+
+      <p>
+        Enterprise AI adoption is accelerating across fintech,
+        healthcare, SaaS, logistics and manufacturing industries.
+      </p>
+
+      <ul style="margin-top:20px; line-height:2;">
+        <li>✔ AI Agents in Business Operations</li>
+        <li>✔ Intelligent Workflow Automation</li>
+        <li>✔ Predictive Analytics & Data Engineering</li>
+        <li>✔ Cloud-Native SaaS Platforms</li>
+        <li>✔ Enterprise Cybersecurity Integration</li>
+      </ul>
+
+      <p style="margin-top:20px;">
+        Organizations that adopt AI strategically are achieving
+        measurable ROI, operational efficiency and long-term scalability.
+      </p>
+    </div>
+
+    <!-- RIGHT IMAGE -->
+    <div style="flex:1; min-width:320px;">
+      <img src="{% static 'images/blog/enterprise-ai-dashboard.jpg' %}"
+           alt="Enterprise AI Analytics Dashboard"
+           style="border-radius:20px;">
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= AUTHORITY SECTION ================= -->
+<section class="metrics-section">
+  <div class="section-container">
+
+    <h2 class="section-title">Our Industry Authority</h2>
+
+    <div class="metrics-grid">
+
+      <div class="metric-card">
+        <h3 class="metric-number">50+</h3>
+        <p>Enterprise AI Implementations</p>
+      </div>
+
+      <div class="metric-card">
+        <h3 class="metric-number">10+</h3>
+        <p>Industries Covered</p>
+      </div>
+
+      <div class="metric-card">
+        <h3 class="metric-number">98%</h3>
+        <p>Client Satisfaction</p>
+      </div>
+
+      <div class="metric-card">
+        <h3 class="metric-number">100K+</h3>
+        <p>Business Users Impacted</p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+<section class="home-section">
+  <div class="section-container">
+
+    <h2 class="section-title">Frequently Asked Questions</h2>
+
+    <div class="why-grid">
+
+      <div class="why-card">
+        <h3>What topics does the Twins AI Technology blog cover?</h3>
+        <p>
+        We cover enterprise AI development, automation systems,
+        SaaS platforms, cloud-native infrastructure and digital transformation.
+        </p>
+      </div>
+
+      <div class="why-card">
+        <h3>Who should read this AI blog?</h3>
+        <p>
+        Our content is designed for CTOs, founders, enterprise architects
+        and technology leaders exploring AI-driven innovation.
+        </p>
+      </div>
+
+      <div class="why-card">
+        <h3>How often is new AI content published?</h3>
+        <p>
+        We regularly publish insights on AI trends, automation strategies
+        and real-world implementation case studies.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+<!-- ================= FINAL CTA ================= -->
+<section class="home-cta fade-up">
+  <div class="section-container">
+
+    <h2>Stay Ahead With Enterprise AI Intelligence</h2>
+
+    <p style="max-width:700px;margin:auto;">
+      Subscribe for AI transformation strategies, automation case studies
+      and enterprise SaaS growth frameworks.
+    </p>
+
+    <a href="{% url 'contact' %}" class="btn-primary">
+      Subscribe Now →
+    </a>
+
+  </div>
+</section>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Blog",
+ "name": "Twins AI Technology Enterprise AI Blog",
+ "url": "https://twinsaitech.com/blog/",
+ "description": "Enterprise AI insights, automation strategies and SaaS growth frameworks.",
+ "publisher": {
+   "@type": "Organization",
+   "name": "Twins AI Technology",
+   "logo": {
+     "@type": "ImageObject",
+     "url": "https://twinsaitech.com/static/images/logo.png"
+   }
+ }
+}
+</script>
+{% endblock %}

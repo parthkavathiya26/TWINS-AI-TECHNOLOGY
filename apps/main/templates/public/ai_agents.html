@@ -1,0 +1,266 @@
+{% extends "public/base.html" %}
+{% load static %}
+
+{% block title %}AI Agent Development Company in India | Enterprise AI Agents | Twins AI Technology{% endblock %}
+
+{% block meta_description %}
+Leading AI Agent Development Company in India delivering Enterprise AI Agents, Custom AI Automation Solutions and Intelligent Systems for scalable business growth.
+{% endblock %}
+
+{% block content %}
+
+<!-- ================= HERO ================= -->
+<section class="detail-hero">
+  <div class="section-container fade-up">
+    <span class="service-tag">AI PRODUCTS</span>
+    <h1 class="detail-title">
+AI Agent Development Company  – Enterprise AI Agents
+</h1>
+    
+<p class="detail-subtitle">
+Custom Enterprise AI Agents engineered to automate operations,
+enhance decision‑making and deliver measurable ROI for global businesses.
+</p>
+
+    <div class="hero-btn-group">
+      <a href="{% url 'contact' %}" class="btn-primary">Build Custom AI Agent</a>
+      <a href="#solutions" class="btn-secondary">Explore Solutions</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= INTRO WITH IMAGE ================= -->
+<section class="home-section">
+  <div class="section-container company-intro">
+
+    <!-- IMAGE -->
+    <div style="flex:1; min-width:300px;">
+      <img src="{% static 'images/ai-agents/enterprise-ai.jpg' %}" 
+alt="AI Agent Development Company  – Enterprise AI Agents">
+    </div>
+
+    <!-- CONTENT -->
+    <div style="flex:1; min-width:300px;">
+      <h2>Intelligent Automation at Enterprise Scale</h2>
+
+      <p>
+TWINS AI Technology is a leading AI Agent Development Company in India
+specializing in custom enterprise AI agents and intelligent automation systems.
+Our AI agents are designed to automate complex workflows,
+analyze large datasets and execute real-time decisions.
+</p>
+
+<p>
+We build scalable AI automation solutions that integrate seamlessly
+with CRM platforms, ERP systems, cloud infrastructure and SaaS products —
+ensuring operational efficiency, cost reduction and long-term business growth.
+</p>
+
+<p>
+Whether you need AI-powered customer support, workflow automation,
+predictive analytics or enterprise process optimization,
+our AI development experts deliver secure and scalable solutions.
+</p>
+      <a href="{% url 'contact' %}" class="btn-glow">
+        Schedule AI Strategy Consultation →
+      </a>
+    </div>
+
+  </div>
+</section>
+
+
+
+<!-- ================= AI AGENTS GRID ================= -->
+<section id="solutions" class="home-dark-section">
+  <div class="section-container">
+
+    <h2 class="section-title fade-up">Our AI Agent Solutions</h2>
+
+    <div class="services-grid">
+
+      {% for agent in agents %}
+      <div class="service-card fade-up">
+
+        <div class="service-icon">🤖</div>
+
+        <h3>{{ agent.name }}</h3>
+
+        <p>
+          {{ agent.short_description|default:"Enterprise-grade AI automation solution built for performance and scalability." }}
+        </p>
+
+        <div style="margin:18px 0; font-size:14px; opacity:0.85;">
+          <div>⚡ Response Time: {{ agent.response_time|default:"< 2s" }}</div>
+          <div>🎯 Accuracy: {{ agent.accuracy|default:"98%" }}</div>
+          <div>📈 ROI Improvement: {{ agent.roi|default:"35%" }}</div>
+        </div>
+
+        <a href="{% url 'ai_agent_detail' agent.slug %}" class="service-cta">
+          View Product →
+        </a>
+
+      </div>
+      {% endfor %}
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= BUSINESS IMPACT ================= -->
+<section class="home-section">
+  <div class="section-container">
+
+    <h2 class="section-title">Strategic Business Impact</h2>
+
+    <div class="why-grid">
+
+      <div class="why-card">
+        <h3>Operational Efficiency</h3>
+        <p>
+          Automate repetitive processes and reduce manual workload
+          by up to 40% using intelligent AI automation.
+        </p>
+      </div>
+
+      <div class="why-card">
+        <h3>Data‑Driven Decisions</h3>
+        <p>
+          Real-time analytics and predictive insights to improve
+          strategic planning and performance monitoring.
+        </p>
+      </div>
+
+      <div class="why-card">
+        <h3>Enterprise Security</h3>
+        <p>
+          Secure, encrypted and compliance-ready AI architecture
+          built for global enterprises.
+        </p>
+      </div>
+
+      <div class="why-card">
+        <h3>Scalable Infrastructure</h3>
+        <p>
+          Cloud-native deployment designed to support millions
+          of transactions without performance loss.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= INDUSTRIES ================= -->
+<section class="home-dark-section">
+  <div class="section-container">
+
+    <h2 class="section-title">Industries We Empower</h2>
+
+    <div class="why-grid">
+
+      <div class="why-card">
+        <h3>Fintech</h3>
+        <p>Fraud detection, transaction monitoring and automated risk analysis.</p>
+      </div>
+
+      <div class="why-card">
+        <h3>Healthcare</h3>
+        <p>AI diagnostics support, patient automation and data intelligence.</p>
+      </div>
+
+      <div class="why-card">
+        <h3>SaaS & Enterprise</h3>
+        <p>Workflow automation, CRM intelligence and customer behavior insights.</p>
+      </div>
+
+      <div class="why-card">
+        <h3>E‑commerce</h3>
+        <p>Personalization engines, smart recommendations and AI chat support.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="home-dark-section">
+  <div class="section-container">
+
+    <h2 class="section-title">Frequently Asked Questions</h2>
+
+    <div class="why-grid">
+
+      <div class="why-card">
+        <h3>What is an Enterprise AI Agent?</h3>
+        <p>
+        An enterprise AI agent is an intelligent software system
+        that automates business processes, analyzes data and
+        makes real-time decisions.
+        </p>
+      </div>
+
+      <div class="why-card">
+        <h3>How much does AI Agent development cost in India?</h3>
+        <p>
+        AI agent development cost depends on complexity,
+        integrations and features. Contact Twins AI Technology
+        for a customized quote.
+        </p>
+      </div>
+
+      <div class="why-card">
+        <h3>Do you build custom AI agents?</h3>
+        <p>
+        Yes, we build fully custom AI agents tailored
+        to enterprise requirements and industry-specific workflows.
+        </p>
+      </div>
+
+      <div class="why-card">
+        <h3>Why choose Twins AI Technology?</h3>
+        <p>
+        We are a trusted AI agent development company
+        delivering scalable, secure and enterprise-grade AI solutions.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= FINAL CTA ================= -->
+<section class="home-cta">
+  <div class="section-container">
+
+    <h2>Ready to Deploy Enterprise AI Agents?</h2>
+
+    <p style="max-width:700px;margin:20px auto;">
+      Let’s design intelligent automation systems tailored
+      to your business model and growth strategy.
+    </p>
+
+    <a href="{% url 'contact' %}" class="btn-primary">
+      Start AI Transformation →
+    </a>
+
+  </div>
+</section>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Service",
+ "serviceType": "AI Agent Development",
+ "provider": {
+   "@type": "Organization",
+   "name": "Twins AI Technology",
+   "url": "https://twinsaitech.com"
+ },
+ "areaServed": {
+   "@type": "Country",
+   "name": "India"
+ },
+ "description": "Custom Enterprise AI Agent Development Services in India providing intelligent automation and AI-driven business systems."
+}
+</script>
+{% endblock %}

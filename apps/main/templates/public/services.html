@@ -1,0 +1,324 @@
+{% extends "public/base.html" %}
+{% load static %}
+
+{% block title %}AI Development Services in India | Enterprise AI Solutions | Twins AI Technology{% endblock %}
+
+{% block meta_description %}
+Leading AI Development Services in India providing Enterprise AI Solutions, AI Agents, Automation Systems, SaaS Development and Scalable Digital Products for startups and enterprises.
+{% endblock %}
+
+{% block content %}
+
+<!-- ================= HERO ================= -->
+<section class="detail-hero">
+    <div class="section-container fade-up">
+        <h1 class="detail-title">Enterprise AI & Digital Services</h1>
+        <p class="detail-subtitle">
+            We design, build and scale AI-powered digital systems that drive measurable business growth.
+        </p>
+        <p class="detail-subtitle">
+TWINS AI Technology is a leading AI development company in India delivering
+enterprise AI solutions, automation systems and scalable digital products.
+We specialize in AI agent development, machine learning systems,
+cloud-native applications and SaaS product engineering.
+</p>
+
+<p class="detail-subtitle">
+Our AI development services help startups and enterprises automate workflows,
+optimize operations, enhance customer engagement and accelerate revenue growth
+through intelligent technology.
+</p>
+
+<p class="detail-subtitle">
+From AI consulting and data engineering to enterprise application development,
+we design and deploy high-performance digital ecosystems built for long-term scalability.
+</p>
+    </div>
+</section>
+
+<!-- ================= INTRO WITH IMAGE ================= -->
+<section class="home-section">
+  <div class="section-container">
+
+    <div class="company-intro">
+
+      <!-- LEFT IMAGE -->
+      <div style="flex:1; min-width:300px;">
+        <img src="{% static 'images/service/ai-enterprise.jpg' %}" alt="Enterprise AI Development Services in India">
+      </div>
+
+      <!-- RIGHT CONTENT -->
+      <div style="flex:1; min-width:300px;">
+
+        <h2>Engineering Intelligent Digital Systems</h2>
+
+        <p>
+          TWINS AI Technology delivers enterprise-grade artificial intelligence,
+          automation platforms and scalable cloud systems designed to accelerate
+          business performance and innovation.
+        </p>
+
+        <p>
+          We combine AI research, data science, and full-stack engineering
+          to build intelligent ecosystems that improve operational efficiency,
+          customer engagement and revenue growth.
+        </p>
+
+        <a href="{% url 'contact' %}" class="btn-primary" style="margin-top:25px;">
+          Start Enterprise Consultation →
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ================= SERVICES SECTION ================= -->
+<section class="home-section">
+    <div class="section-container">
+
+        <h2 class="section-title fade-up">Our Core Services</h2>
+
+        <div class="services-grid">
+
+            {% for service in services %}
+            <div class="service-card fade-up">
+
+           {% if service.image %}
+    <img src="{{ service.image.url }}" 
+         style="width:100%; border-radius:12px; margin-bottom:20px;">
+{% endif %}
+
+
+                <h3>{{ service.title }}</h3>
+
+                <p>
+                    {{ service.short_description|truncatewords:25 }}
+                </p>
+
+                <a href="{% url 'service_detail' service.slug %}" class="service-cta">
+                    View Details →
+                </a>
+
+            </div>
+            {% empty %}
+            <p>No services available yet.</p>
+            {% endfor %}
+
+        </div>
+
+    </div>
+</section>
+
+<!-- ================= INTRO WITH IMAGE ================= -->
+
+
+<!-- ================= BUSINESS VALUE ================= -->
+<section class="home-dark-section">
+    <div class="section-container">
+
+        <h2 class="section-title">Strategic Business Impact</h2>
+
+        <div class="impact-grid">
+
+            <div class="why-card">
+                <h3>Operational Efficiency</h3>
+                <p>
+                    Intelligent automation reduces manual processes and
+                    increases operational speed by up to 40%.
+                </p>
+            </div>
+
+            <div class="why-card">
+                <h3>Revenue Growth</h3>
+                <p>
+                    AI-driven analytics unlock predictive insights that
+                    improve decision-making and customer targeting.
+                </p>
+            </div>
+
+            <div class="why-card">
+                <h3>Enterprise Scalability</h3>
+                <p>
+                    Cloud-native architecture ensures global scalability
+                    with secure, high-performance infrastructure.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ================= ADVANCED CAPABILITIES ================= -->
+<section class="home-dark-section fade-up">
+    <div class="section-container">
+
+        <h2 class="section-title">Advanced Capabilities</h2>
+
+        <div class="why-grid">
+
+            <div class="why-card">
+                <h3>AI Strategy Consulting</h3>
+                <p>
+                    We help organizations identify AI opportunities, define roadmap and 
+                    implement enterprise-grade AI transformation.
+                </p>
+            </div>
+
+            <div class="why-card">
+                <h3>Cloud & DevOps Engineering</h3>
+                <p>
+                    Scalable cloud infrastructure with CI/CD pipelines and 
+                    enterprise-level security practices.
+                </p>
+            </div>
+
+            <div class="why-card">
+                <h3>Data Engineering</h3>
+                <p>
+                    Data pipelines, warehousing, analytics and dashboards 
+                    that convert raw data into business intelligence.
+                </p>
+            </div>
+
+            <div class="why-card">
+                <h3>Product Engineering</h3>
+                <p>
+                    From MVP to enterprise-scale digital platforms — we build products 
+                    designed for long-term growth.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ================= PROCESS SECTION ================= -->
+<section class="home-section fade-up">
+    <div class="section-container">
+
+        <h2 class="section-title">Our Delivery Framework</h2>
+
+        <div class="why-grid">
+
+            <div class="why-card">
+                <h3>01. Discovery & Strategy</h3>
+                <p>Business analysis, competitor research, and architecture planning.</p>
+            </div>
+
+            <div class="why-card">
+                <h3>02. Design & Prototyping</h3>
+                <p>UX/UI design focused on usability, scalability and performance.</p>
+            </div>
+
+            <div class="why-card">
+                <h3>03. Development & Testing</h3>
+                <p>Agile development cycles with enterprise-grade QA validation.</p>
+            </div>
+
+            <div class="why-card">
+                <h3>04. Deployment & Scale</h3>
+                <p>Cloud deployment, monitoring and continuous optimization.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+<!-- ================= FAQ ================= -->
+<section class="home-dark-section">
+  <div class="section-container">
+
+    <h2 class="section-title">Frequently Asked Questions</h2>
+
+    <div class="why-grid">
+
+      <div class="why-card">
+        <h3>What are AI development services?</h3>
+        <p>
+        AI development services include building AI agents,
+        machine learning models, automation systems and
+        intelligent enterprise software solutions.
+        </p>
+      </div>
+
+      <div class="why-card">
+        <h3>Why choose Twins AI Technology?</h3>
+        <p>
+        We are an AI development company in India delivering
+        secure, scalable and enterprise-grade AI solutions.
+        </p>
+      </div>
+
+      <div class="why-card">
+        <h3>How much does AI development cost?</h3>
+        <p>
+        Costs vary based on complexity, integrations and features.
+        Contact us for a tailored AI development estimate.
+        </p>
+      </div>
+
+      <div class="why-card">
+        <h3>Do you provide enterprise AI solutions?</h3>
+        <p>
+        Yes, we provide enterprise AI solutions including
+        automation systems, predictive analytics and scalable AI infrastructure.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+<!-- ================= INDUSTRY CTA ================= -->
+<section class="home-cta fade-up">
+    <h2>Solutions Built for High-Growth Industries</h2>
+    <p>
+        From fintech and healthcare to e-commerce and enterprise SaaS — 
+        we deliver AI-powered systems tailored to your sector.
+    </p>
+    <a href="{% url 'industries' %}" class="btn-primary">
+        Explore Industry Solutions →
+    </a>
+</section>
+
+<!-- ================= FINAL CTA ================= -->
+<section class="home-dark-section fade-up">
+    <div class="section-container" style="text-align:center;">
+
+        <h2>Ready to Transform Your Business With AI?</h2>
+
+        <p style="max-width:700px;margin:20px auto;">
+            Partner with TWINS AI TECHNOLOGY to build scalable, secure 
+            and future-ready digital systems.
+        </p>
+
+        <a href="{% url 'contact' %}" class="btn-primary">
+            Schedule Consultation →
+        </a>
+
+    </div>
+</section>
+
+{% endblock %}
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Service",
+ "serviceType": "AI Development Services",
+ "provider": {
+   "@type": "Organization",
+   "name": "Twins AI Technology",
+   "url": "https://twinsaitech.com"
+ },
+ "areaServed": {
+   "@type": "Country",
+   "name": "India"
+ },
+ "description": "Enterprise AI Development Services including AI Agents, Machine Learning and Automation Solutions."
+}
+</script>

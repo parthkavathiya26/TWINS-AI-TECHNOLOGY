@@ -1,0 +1,33 @@
+{% extends "public/base.html" %}
+
+{% block title %}Message Sent | TWINS AI TECHNOLOGY{% endblock %}
+
+{% block content %}
+
+<section class="home-cta" style="padding:100px 20px; text-align:center;">
+
+    <div class="fade-up">
+
+        <h1 style="font-size:36px;">✅ Message Sent Successfully</h1>
+
+        <p style="margin:20px auto; max-width:600px;">
+            Thank you for contacting <strong>TWINS AI Technology</strong>.
+            Our team will review your message and respond within 24 hours.
+        </p>
+
+        <div style="margin-top:30px;">
+            <a href="{% url 'home' %}" class="btn-primary">
+                Back to Home
+            </a>
+
+            <a href="{% url 'services' %}" class="btn-secondary"
+               style="margin-left:15px;">
+                Explore Services
+            </a>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

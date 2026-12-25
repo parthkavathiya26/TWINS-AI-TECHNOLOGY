@@ -1,0 +1,279 @@
+{% extends "public/base.html" %}
+{% load static %}
+
+{% block title %}
+About Twins AI Technology | Leading Enterprise AI Development Company in India
+{% endblock %}
+
+{% block meta_description %}
+Learn about Twins AI Technology, a leading enterprise AI development company in India delivering AI agents, automation systems, SaaS platforms and scalable digital transformation solutions.
+{% endblock %}
+
+{% block content %}
+
+<section class="detail-hero">
+  <div class="section-container">
+    <h1 class="detail-title">
+      About Twins AI Technology – Enterprise AI Development Company
+    </h1>
+    <p class="detail-subtitle">
+      Building scalable, secure and AI‑powered digital ecosystems for global businesses.
+    </p>
+  </div>
+</section>
+
+<!-- ================= WHO WE ARE ================= -->
+<section class="home-dark-section">
+  <div class="section-container fade-up">
+    <h2 class="section-title">Who We Are</h2>
+
+   <p style="max-width:900px; margin:auto; text-align:center;">
+  <strong>Twins AI Technology</strong> is a leading AI development company in India
+  specializing in enterprise AI solutions, automation systems and scalable SaaS platforms.
+  Our team of AI engineers, cloud architects and product strategists builds
+  intelligent digital systems designed to optimize operations,
+  enhance analytics and accelerate measurable business growth.
+</p>
+  </div>
+</section>
+
+<!-- ================= HERO WITH IMAGE ================= -->
+<section class="home-section">
+  <div class="section-container company-intro">
+
+    <!-- LEFT IMAGE -->
+    <div style="flex:1; min-width:320px;">
+      <img src="{% static 'images/about/ai-corporate-office.jpg' %}"
+           alt="Twins AI Technology Enterprise AI Development Office">
+    </div>
+
+    <!-- RIGHT CONTENT -->
+    <div style="flex:1; min-width:320px;">
+      <h2>Engineering Intelligent Digital Systems</h2>
+
+      <p>
+        TWINS AI Technology is a next‑generation artificial intelligence and digital
+        engineering company delivering scalable, secure and enterprise‑grade solutions.
+        We combine AI research, cloud infrastructure and full‑stack product development
+        to help organizations unlock new levels of performance.
+      </p>
+
+      <p>
+        From startups to global enterprises, we build intelligent ecosystems
+        that automate operations, enhance customer experience and accelerate revenue growth.
+      </p>
+
+      <a href="{% url 'contact' %}" class="btn-primary">
+        Start Enterprise Consultation →
+      </a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ================= MISSION & VISION ================= -->
+<section class="home-section">
+  <div class="section-container">
+
+    <div class="services-grid">
+
+      <div class="service-card fade-up">
+        <h3>Our Mission</h3>
+        <p>
+          To empower businesses with AI‑driven automation and intelligent systems
+          that improve efficiency, reduce operational costs and create sustainable growth.
+        </p>
+      </div>
+
+      <div class="service-card fade-up">
+        <h3>Our Vision</h3>
+        <p>
+          To become a global leader in enterprise AI innovation,
+          delivering transformative digital ecosystems that redefine industries.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<section class="home-dark-section">
+  <div class="section-container">
+    <h2 class="section-title">Our Expertise</h2>
+
+    <p style="max-width:800px;margin:auto;text-align:center;">
+      With expertise in artificial intelligence, machine learning,
+      cloud engineering and enterprise product development,
+      Twins AI Technology delivers intelligent systems designed
+      for scalability, security and long-term business performance.
+    </p>
+  </div>
+</section>
+
+<!-- ================= LEADERSHIP SECTION ================= -->
+<section class="home-dark-section">
+  <div class="section-container company-intro">
+
+    <!-- IMAGE -->
+    <div style="flex:1; min-width:320px;">
+      <img src="{% static 'images/about/founder.jpg' %}"
+           alt="Founder of Twins AI Technology – Enterprise AI Company"
+           style="border-radius:20px;">
+    </div>
+
+    <!-- CONTENT -->
+    <div style="flex:1; min-width:320px;">
+      <h2>Leadership & Vision</h2>
+
+      <p>
+        Our leadership combines technical excellence with strategic business thinking.
+        With deep experience in AI architecture, product engineering and enterprise systems,
+        we guide organizations through complex digital transformation journeys.
+      </p>
+
+      <h3 style="margin-top:20px;">{{ about.founder_name|default:"Founder Name" }}</h3>
+      <p style="opacity:0.8;">
+        {{ about.founder_role|default:"Founder & Chief AI Strategist" }}
+      </p>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= WHY CHOOSE US ================= -->
+<section class="home-section">
+  <div class="section-container">
+
+    <h2 class="section-title">Why Enterprises Choose Us</h2>
+
+    <div class="why-grid">
+
+      <div class="why-card">
+        <h3>AI‑First Architecture</h3>
+        <p>Solutions designed with AI embedded at the core.</p>
+      </div>
+
+      <div class="why-card">
+        <h3>Enterprise Security</h3>
+        <p>Compliance-ready, secure and scalable infrastructure.</p>
+      </div>
+
+      <div class="why-card">
+        <h3>Cloud Native Systems</h3>
+        <p>Built for performance, reliability and global scalability.</p>
+      </div>
+
+      <div class="why-card">
+        <h3>Long-Term Partnership</h3>
+        <p>We scale and evolve your technology continuously.</p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= METRICS ================= -->
+<section class="metrics-section">
+  <div class="section-container">
+
+    <h2 class="section-title">Our Impact</h2>
+
+    <div class="metrics-grid">
+
+      <div class="metric-card">
+        <h3 class="metric-number">50+</h3>
+        <p class="metric-label">AI Projects Delivered</p>
+      </div>
+
+      <div class="metric-card">
+        <h3 class="metric-number">98%</h3>
+        <p class="metric-label">Client Satisfaction</p>
+      </div>
+
+      <div class="metric-card">
+        <h3 class="metric-number">35%</h3>
+        <p class="metric-label">Average ROI Increase</p>
+      </div>
+
+      <div class="metric-card">
+        <h3 class="metric-number">10+</h3>
+        <p class="metric-label">Industries Served</p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<section class="home-dark-section">
+  <div class="section-container">
+
+    <h2 class="section-title">Frequently Asked Questions</h2>
+
+    <div class="why-grid">
+
+      <div class="why-card">
+        <h3>What does Twins AI Technology specialize in?</h3>
+        <p>
+        Twins AI Technology specializes in enterprise AI development,
+        custom AI agents, automation systems and scalable SaaS platforms.
+        </p>
+      </div>
+
+      <div class="why-card">
+        <h3>Is Twins AI Technology an AI company in India?</h3>
+        <p>
+        Yes, we are a leading AI development company in India
+        serving startups and global enterprises.
+        </p>
+      </div>
+
+      <div class="why-card">
+        <h3>Do you provide enterprise AI solutions?</h3>
+        <p>
+        We design and deploy secure, scalable and compliance-ready
+        enterprise AI systems tailored to industry needs.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= FINAL CTA ================= -->
+<section class="home-cta">
+  <div class="section-container">
+
+    <h2>Let’s Build Intelligent Systems Together</h2>
+
+    <p style="max-width:700px;margin:auto;">
+      Partner with TWINS AI TECHNOLOGY to create scalable,
+      secure and AI‑powered digital platforms for your business.
+    </p>
+
+    <a href="{% url 'contact' %}" class="btn-primary">
+      Schedule Strategy Call →
+    </a>
+
+  </div>
+</section>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Organization",
+ "name": "Twins AI Technology",
+ "url": "https://twinsaitech.com",
+ "logo": "https://twinsaitech.com/static/images/logo.png",
+ "description": "Leading Enterprise AI Development Company in India providing AI agents, automation systems and scalable digital platforms.",
+ "sameAs": [
+   "https://www.linkedin.com/company/twinsaitech",
+   "https://twitter.com/twinsaitech"
+ ]
+}
+</script>
+{% endblock %}

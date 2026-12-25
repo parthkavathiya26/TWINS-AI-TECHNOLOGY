@@ -1,0 +1,169 @@
+{% extends "public/base.html" %}
+
+{% block title %}
+{{ service.title }} | TWINS AI TECHNOLOGY
+{% endblock %}
+
+{% block meta_description %}
+{{ service.description|truncatechars:160 }}
+{% endblock %}
+
+{% block content %}
+
+<!-- ================= HERO ================= -->
+<section class="service-detail-hero">
+    <div class="section-container fade-up">
+        <span class="service-tag">OUR SERVICE</span>
+        <h1>{{ service.title }}</h1>
+
+        <p class="service-subtitle">
+            Scalable, secure and AI‑powered solutions engineered for measurable business growth.
+        </p>
+    </div>
+</section>
+<!-- ================= SERVICE METRICS ================= -->
+{% if metrics %}
+<section class="metrics-section">
+  <div class="section-container">
+    <div class="metrics-grid">
+      {% for metric in metrics %}
+        <div class="metric-card">
+          <h3 class="counter" data-target="{{ metric.number }}">
+            {{ metric.number }}
+          </h3>
+          <p>{{ metric.label }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+
+<!-- ================= OVERVIEW ================= -->
+<section class="service-detail-content">
+    <div class="section-container fade-up">
+
+        <h2>Service Overview</h2>
+        <p class="service-description">
+            {{ service.description }}
+        </p>
+
+    </div>
+</section>
+
+<!-- ================= BUSINESS IMPACT ================= -->
+<section class="home-dark-section fade-up">
+    <div class="section-container">
+
+        <h2 class="section-title">Business Impact</h2>
+
+        <div class="why-grid">
+
+            <div class="why-card">
+                <h3>🚀 Increased Efficiency</h3>
+                <p>Automate workflows and reduce operational costs.</p>
+            </div>
+
+            <div class="why-card">
+                <h3>📊 Data‑Driven Decisions</h3>
+                <p>Leverage AI insights for smarter strategic planning.</p>
+            </div>
+
+            <div class="why-card">
+                <h3>🔐 Enterprise Security</h3>
+                <p>Robust security frameworks built into every system.</p>
+            </div>
+
+            <div class="why-card">
+                <h3>📈 Scalable Architecture</h3>
+                <p>Future‑ready systems designed to grow with your business.</p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- ================= PROCESS ================= -->
+<section class="service-detail-content fade-up">
+    <div class="section-container">
+
+        <h2>Our Process</h2>
+
+        <ul class="why-list">
+            <li>✔ Discovery & Requirement Analysis</li>
+            <li>✔ AI‑First Solution Architecture</li>
+            <li>✔ Secure Development & Integration</li>
+            <li>✔ Testing, Deployment & Optimization</li>
+            <li>✔ Long‑Term Support & Scaling</li>
+        </ul>
+
+    </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="home-cta fade-up">
+    <h2>Ready to Implement {{ service.title }}?</h2>
+    <p>Let’s discuss how we can accelerate your growth.</p>
+    <a href="{% url 'contact' %}" class="btn-primary">
+        Book Free Strategy Call
+    </a>
+</section>
+
+<!-- ================= CLIENT TESTIMONIALS ================= -->
+<section class="home-dark-section">
+  <div class="section-container">
+
+    <h2 class="section-title">Client Testimonials</h2>
+
+    <div class="testimonial-slider">
+
+      {% for testimonial in testimonials %}
+      <div class="testimonial-slide">
+        <p>"{{ testimonial.feedback }}"</p>
+        <h4>{{ testimonial.name }}</h4>
+        <span>{{ testimonial.company }}</span>
+      </div>
+      {% endfor %}
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ================= INDUSTRY CTA ================= -->
+<section class="home-cta">
+  <div class="section-container" style="text-align:center;">
+
+    <h2>Solutions Tailored For Your Industry</h2>
+
+    <p style="max-width:700px; margin:20px auto;">
+      We customize this service based on your industry requirements and compliance needs.
+    </p>
+
+    <a href="{% url 'industries' %}" class="btn-outline">
+      Explore Industry Solutions →
+    </a>
+
+  </div>
+</section>
+
+
+<!-- ================= STRUCTURED DATA ================= -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "{{ service.title }}",
+  "description": "{{ service.description|truncatechars:160 }}",
+  "provider": {
+    "@type": "Organization",
+    "name": "TWINS AI TECHNOLOGY"
+  },
+  "areaServed": "Worldwide"
+}
+</script>
+
+{% endblock %}

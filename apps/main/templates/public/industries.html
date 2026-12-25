@@ -1,0 +1,207 @@
+{% extends "public/base.html" %}
+{% load static %}
+
+{% block title %}
+AI Solutions for Industries | Enterprise AI Development Company | TWINS AI Technology
+
+{% block meta_description %}
+TWINS AI Technology provides AI solutions for fintech, healthcare, SaaS, e-commerce and enterprise industries. We build secure, scalable and compliance-ready AI systems tailored to industry needs.
+{% endblock %}
+
+{% endblock %}
+
+{% block content %}
+
+<!-- ================= HERO ================= -->
+<section class="detail-hero">
+    <div class="section-container fade-up">
+        <h1 class="detail-title">Industries We Serve</h1>
+        <p class="detail-subtitle">
+Enterprise AI solutions tailored to industry-specific challenges including fintech, healthcare, SaaS and e-commerce. We deliver scalable, secure and compliance-ready AI-powered digital transformation systems.
+</p>
+    </div>
+</section>
+
+<!-- ================= INTRO WITH IMAGE ================= -->
+<section class="home-section">
+    <div class="section-container industry-intro">
+
+        <!-- LEFT IMAGE -->
+        <div class="industry-image">
+            <img src="{% static 'images/industries/enterprise-ai-industry.jpg' %}" 
+alt="Enterprise AI Solutions for Fintech Healthcare SaaS and E-commerce Industries">
+        </div>
+
+        <!-- RIGHT CONTENT -->
+        <div class="industry-content">
+            <h2>AI Solutions Built for Real-World Industries</h2>
+
+            <p>
+                At TWINS AI Technology, we design intelligent systems that address
+                real operational, regulatory and scalability challenges across industries.
+                Our AI-powered platforms improve automation, enhance analytics,
+                optimize decision-making and accelerate measurable business outcomes.
+            </p>
+
+            <p>
+                From high-growth startups to large enterprise organizations,
+                we engineer secure, cloud-native and AI-first digital systems
+                tailored to each industry’s performance demands.
+            </p>
+
+            <a href="{% url 'contact' %}" class="btn-glow">
+                Discuss Your Industry Needs →
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<!-- ================= INDUSTRY GRID ================= -->
+<section class="services-section">
+    <div class="section-container">
+
+        <h2 class="section-title fade-up">AI Industry Expertise & Digital Transformation Solutions</h2>
+
+        <div class="services-grid">
+
+            {% for industry in industries %}
+            <div class="service-card fade-up">
+
+                <div class="icon-circle">
+                    {% if industry.icon %}
+                        {{ industry.icon }}
+                    {% else %}
+                        🏢
+                    {% endif %}
+                </div>
+
+                <h3>{{ industry.title }}</h3>
+
+                <p>
+                    {{ industry.short_description|default:"AI-driven digital transformation designed to optimize operations, automate workflows and drive industry-specific innovation." }}
+                </p>
+
+                <a href="{% url 'industry_detail' industry.slug %}" class="service-cta">
+                    Explore Industry →
+                </a>
+
+            </div>
+            {% empty %}
+                <p style="text-align:center;">No industries added yet.</p>
+            {% endfor %}
+
+        </div>
+
+    </div>
+</section>
+
+<!-- ================= STRATEGIC VALUE ================= -->
+<section class="home-dark-section">
+    <div class="section-container">
+
+        <h2 class="section-title fade-up">Strategic Industry Impact</h2>
+
+        <div class="why-grid">
+
+            <div class="why-card fade-up">
+                <h3>Regulatory Compliance</h3>
+                <p>
+                    Secure and compliant AI systems aligned with industry
+                    regulations including finance, healthcare and enterprise governance.
+                </p>
+            </div>
+
+            <div class="why-card fade-up">
+                <h3>Operational Automation</h3>
+                <p>
+                    Intelligent workflow automation reducing manual processes
+                    and increasing productivity by up to 40%.
+                </p>
+            </div>
+
+            <div class="why-card fade-up">
+                <h3>Data-Driven Intelligence</h3>
+                <p>
+                    Advanced analytics and predictive AI models for smarter,
+                    faster strategic decision-making.
+                </p>
+            </div>
+
+            <div class="why-card fade-up">
+                <h3>Scalable Infrastructure</h3>
+                <p>
+                    Cloud-native architecture engineered for global growth,
+                    enterprise traffic and long-term scalability.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+<section class="home-dark-section">
+  <div class="section-container">
+    <h2 class="section-title">Frequently Asked Questions</h2>
+
+    <div class="why-grid">
+
+      <div class="why-card">
+        <h3>Which industries do you provide AI solutions for?</h3>
+        <p>
+          TWINS AI Technology provides AI solutions for fintech, healthcare,
+          SaaS, e-commerce and enterprise organizations worldwide.
+        </p>
+      </div>
+
+      <div class="why-card">
+        <h3>Do you build custom AI systems for specific industries?</h3>
+        <p>
+          Yes, we design fully customized AI systems tailored to
+          industry regulations, workflows and business objectives.
+        </p>
+      </div>
+
+      <div class="why-card">
+        <h3>Are your AI systems compliant with industry standards?</h3>
+        <p>
+          Our AI platforms are built with enterprise-grade security,
+          compliance frameworks and scalable cloud infrastructure.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+<!-- ================= FINAL CTA ================= -->
+<section class="home-cta">
+    <div class="section-container" style="text-align:center;">
+
+        <h2>Ready to Transform Your Industry With AI?</h2>
+
+        <p style="max-width:700px;margin:20px auto;">
+            Partner with TWINS AI Technology to build scalable, secure
+            and industry-compliant AI systems that deliver measurable ROI.
+        </p>
+
+        <a href="{% url 'contact' %}" class="btn-primary">
+            Schedule Industry Consultation →
+        </a>
+
+    </div>
+</section>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "serviceType": "Industry-Specific AI Solutions",
+  "provider": {
+    "@type": "Organization",
+    "name": "TWINS AI Technology",
+    "url": "https://twinsaitech.com"
+  },
+  "areaServed": "Worldwide",
+  "description": "AI solutions for fintech, healthcare, SaaS and enterprise industries including automation, analytics and scalable cloud systems."
+}
+</script>
+{% endblock %}

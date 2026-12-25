@@ -1,0 +1,9 @@
+staticfiles/
+media/
+.env
+__pycache__/
+
+credentials.json
+client_secrets.json
+db.sqlite3
+backups/

@@ -1,0 +1,42 @@
+{% extends "public/base.html" %}
+
+{% block title %}{{ agent.name }} Live Demo | TWINS AI{% endblock %}
+
+{% block content %}
+
+<section class="detail-hero">
+  <div class="section-container fade-up">
+    <h1 class="detail-title">{{ agent.name }} Live Demo</h1>
+    <p class="detail-subtitle">
+      Experience our AI agent in action.
+    </p>
+  </div>
+</section>
+
+<section class="service-detail-content">
+  <div class="section-container">
+
+    {% if agent.demo_video %}
+      <div style="text-align:center; margin-bottom:40px;">
+        <video width="100%" controls style="border-radius:12px;">
+          <source src="{{ agent.demo_video.url }}" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+    {% else %}
+      <div style="text-align:center; margin-bottom:40px;">
+        <h3>🚀 Interactive Demo Coming Soon</h3>
+        <p>Contact us for a live walkthrough of this AI agent.</p>
+      </div>
+    {% endif %}
+
+    <div style="text-align:center; margin-top:40px;">
+      <a href="{% url 'contact' %}" class="btn-glow">
+        Request Full Access
+      </a>
+    </div>
+
+  </div>
+</section>
+
+{% endblock %}

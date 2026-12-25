@@ -1,0 +1,102 @@
+{% extends "public/base.html" %}
+{% load static %}
+
+{% block title %}{{ blog.title }} | TWINS AI TECHNOLOGY{% endblock %}
+
+{% block meta_description %}
+{{ blog.short_description|default:blog.title }}
+{% endblock %}
+
+{% block content %}
+
+<!-- ================= HERO ================= -->
+<section class="detail-hero">
+    <div class="section-container fade-up">
+        <h1 class="detail-title">{{ blog.title }}</h1>
+
+        <p class="detail-subtitle">
+            Published on {{ blog.created_at|date:"F d, Y" }}
+        </p>
+    </div>
+</section>
+
+<!-- ================= BLOG CONTENT ================= -->
+<section class="detail-content">
+    <div class="section-container">
+
+        {% if blog.image %}
+            <img src="{{ blog.image.url }}"
+                 style="width:100%; border-radius:12px; margin-bottom:30px;">
+        {% endif %}
+
+        <div style="max-width:800px; margin:auto;">
+            {{ blog.content|safe }}
+        </div>
+
+        <!-- ================= SHARE ================= -->
+        <div style="margin-top:40px; text-align:center;">
+            <h4>Share this article</h4>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ request.build_absolute_uri }}"
+               target="_blank" class="service-cta">LinkedIn</a>
+
+            <a href="https://twitter.com/intent/tweet?url={{ request.build_absolute_uri }}"
+               target="_blank" class="service-cta">Twitter</a>
+        </div>
+
+    </div>
+</section>
+
+<!-- ================= RELATED POSTS ================= -->
+<section class="home-dark-section">
+    <div class="section-container">
+
+        <h2 class="section-title">Related Articles</h2>
+
+        <div class="services-grid">
+
+            {% for related in blogs %}
+                {% if related.id != blog.id %}
+                <div class="service-card">
+                    <h3>{{ related.title }}</h3>
+                    <p>{{ related.short_description|truncatechars:100 }}</p>
+                    <a href="{% url 'blog_detail' related.slug %}" class="service-cta">
+                        Read →
+                    </a>
+                </div>
+                {% endif %}
+            {% endfor %}
+
+        </div>
+
+    </div>
+</section>
+
+<!-- ================= FINAL CTA ================= -->
+<section class="home-cta fade-up">
+    <h2>Need Expert AI Guidance?</h2>
+    <p>Let’s build scalable AI solutions tailored to your business.</p>
+    <a href="{% url 'contact' %}" class="btn-primary">
+        Get Free Consultation
+    </a>
+</section>
+
+<!-- ================= ARTICLE SCHEMA ================= -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "{{ blog.title }}",
+  "datePublished": "{{ blog.created_at|date:'Y-m-d' }}",
+  "author": {
+    "@type": "Organization",
+    "name": "TWINS AI TECHNOLOGY"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TWINS AI TECHNOLOGY"
+  },
+  "description": "{{ blog.short_description|default:blog.title }}"
+}
+</script>
+
+{% endblock %}
