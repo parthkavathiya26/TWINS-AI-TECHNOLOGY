@@ -183,7 +183,16 @@ def career_detail(request, slug):
 def career_apply(request, slug):
     career = get_object_or_404(Career, slug=slug)
 
+    error = None
+
     if request.method == "POST":
+        expected = request.session.pop("career_captcha", None)
+        answer = request.POST.get("captcha", "").strip()
+
+        if request.POST.get("website") or expected is None or answer != str(expected):
+            error = "Captcha answer is incorrect. Please try again and select your resume again."
+
+    if request.method == "POST" and not error:
         try:
             name = request.POST.get("name")
             email = request.POST.get("email")
@@ -208,8 +217,14 @@ def career_apply(request, slug):
             print("Career Apply Error:", e)
             return HttpResponse("Something went wrong", status=500)
 
+    a, b = random.randint(2, 9), random.randint(2, 9)
+    request.session["career_captcha"] = a + b
     return render(request, "public/career_apply.html", {
-        "career": career
+        "career": career,
+        "error": error,
+        "a": a,
+        "b": b,
+        "old": request.POST,
     })
 def career_apply_success(request, slug):
     career = get_object_or_404(Career, slug=slug)
