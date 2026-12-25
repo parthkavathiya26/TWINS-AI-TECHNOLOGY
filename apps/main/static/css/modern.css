@@ -41,3 +41,72 @@ h1,h2,.section-title{font-family:'Playfair Display',serif!important}
 .dock a{color:#f4eadc;text-decoration:none;font-size:.9rem}
 .dock a:last-child{background:#ffb547;color:#16284c;padding:10px 18px;border-radius:40px;font-weight:700}
 @media(max-width:700px){.dock .opt{display:none}}
+/* ===== HEADER: scroll par bhi same color ===== */
+.site-header,.site-header.scrolled{background:rgba(13,26,51,.92);border-bottom:1px solid #ffb54755;box-shadow:0 8px 30px #0d1a3340;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.site-header .nav-menu>a:not(.nav-cta),.site-header .nav-link{color:#f4eadc}
+.site-header .nav-menu>a:not(.nav-cta):hover,.site-header .nav-menu>a.active:not(.nav-cta),.site-header .nav-link:hover,.site-header .nav-link.active{color:#ffb547;background:#ffffff12}
+.site-header .hamburger{color:#f4eadc}
+
+/* ===== BADHA PAGES: premium background ===== */
+.app-wrapper{background:radial-gradient(circle at 10% 20%,#ffb54733,transparent 32%),radial-gradient(circle at 90% 55%,#16284c26,transparent 35%),radial-gradient(circle at 20% 90%,#ffb54726,transparent 30%),#f4eadc}
+.app-wrapper .home-section,.app-wrapper .home-dark-section,.app-wrapper .services-section,.app-wrapper .company-intro{background:transparent}
+
+/* heading banners */
+.app-wrapper .detail-hero,.app-wrapper .service-detail-hero,.app-wrapper .metrics-section,.app-wrapper .home-cta{background:radial-gradient(circle at 80% 20%,#ffb54740,transparent 40%),linear-gradient(135deg,#0d1a33,#16284c);color:#f4eadc}
+.detail-hero h1,.detail-hero p,.service-detail-hero h1,.service-detail-hero p,.home-cta h2,.home-cta p{color:#f4eadc}
+
+/* ===== GLASS cards ===== */
+.app-wrapper .why-card,.app-wrapper .feature-card,.app-wrapper .service-card,.app-wrapper .metric-card,.app-wrapper .career-card,.app-wrapper .blog-card,.app-wrapper .contact-form,.app-wrapper .contact-info{background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.85);border-radius:22px;box-shadow:0 14px 40px #16284c1a;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:transform .25s,box-shadow .25s}
+.app-wrapper .why-card:hover,.app-wrapper .feature-card:hover,.app-wrapper .service-card:hover,.app-wrapper .career-card:hover,.app-wrapper .blog-card:hover{transform:translateY(-6px);box-shadow:0 24px 50px #16284c2e}
+.app-wrapper .contact-form,.app-wrapper .contact-info{padding:28px}
+.app-wrapper input,.app-wrapper textarea,.app-wrapper select{background:#fffc;color:#16284c;border:1px solid #16284c33;border-radius:12px}
+
+/* home page na dark cards par glass */
+.tw .card{background:linear-gradient(160deg,#ffffff1f,#ffffff08),#16284c;border:1px solid #ffffff26;box-shadow:0 18px 40px #0003;transition:transform .25s,border-color .25s}
+.tw .card:hover{transform:translateY(-6px);border-color:#ffb547}
+.dock{-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+
+/* ===== PREMIUM THEME: ALL PAGES ===== */
+:root{--radius:24px;--header-h:86px}
+html{scroll-behavior:smooth}
+::selection{background:#ffb547;color:#16284c}
+.app-wrapper h1{font-size:clamp(2.4rem,5.5vw,4.4rem);line-height:1.1}
+.app-wrapper .section-title{font-size:clamp(2rem,4vw,3.1rem);line-height:1.15}
+.app-wrapper .section-title::after{content:"";display:block;width:70px;height:4px;margin:16px auto 0;border-radius:9px;background:#ffb547}
+.app-wrapper p{line-height:1.8}
+
+/* har page ka top banner */
+.app-wrapper .detail-hero,.app-wrapper .service-detail-hero{min-height:52vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:90px 22px;background:radial-gradient(circle at 15% 80%,#3b63b866,transparent 40%),radial-gradient(circle at 85% 15%,#ffb54755,transparent 38%),linear-gradient(135deg,#08112a,#16284c);border-radius:0 0 44px 44px}
+.app-wrapper .detail-hero *,.app-wrapper .service-detail-hero *{color:#f4eadc}
+
+/* bich-bich me navy sections */
+.app-wrapper .home-dark-section{margin:28px 14px;border-radius:36px;background:radial-gradient(circle at 90% 0,#ffb54733,transparent 35%),linear-gradient(150deg,#0d1a33,#1b325f)}
+.app-wrapper .home-dark-section :is(h1,h2,h3,h4,p,li){color:#f4eadc}
+.app-wrapper .home-dark-section :is(.why-card,.feature-card,.service-card,.metric-card,.career-card,.blog-card){background:linear-gradient(160deg,#ffffff1f,#ffffff08);border:1px solid #ffffff2e;box-shadow:0 20px 45px #0004}
+.app-wrapper .home-dark-section .metric-number{background:none;color:#ffb547}
+
+/* cards */
+.app-wrapper :is(.why-card,.feature-card,.service-card,.career-card,.blog-card){position:relative;overflow:hidden;padding:30px}
+.app-wrapper :is(.why-card,.feature-card,.service-card,.career-card,.blog-card)::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,#ffb547,#ffdc9f,transparent);transform:scaleX(.25);transform-origin:left;transition:transform .35s}
+.app-wrapper :is(.why-card,.feature-card,.service-card,.career-card,.blog-card):hover{border-color:#ffb547}
+.app-wrapper :is(.why-card,.feature-card,.service-card,.career-card,.blog-card):hover::before{transform:scaleX(1)}
+.app-wrapper img:not(.footer-logo){border-radius:22px;max-width:100%}
+
+/* buttons */
+.app-wrapper :is(.btn-primary,.btn-secondary,.btn-outline,.btn-glow,.cta-btn){border-radius:50px;padding:14px 30px;font-weight:700;transition:transform .2s,box-shadow .2s}
+.app-wrapper :is(.btn-primary,.btn-secondary,.btn-outline,.btn-glow,.cta-btn):hover{transform:translateY(-3px);box-shadow:0 14px 28px #ffb54755}
+
+/* forms */
+.app-wrapper :is(.contact-form,.apply-card){max-width:100%;padding:34px;border-radius:28px;background:#ffffffa6;border:1px solid #fff;box-shadow:0 24px 60px #16284c24;backdrop-filter:blur(18px)}
+.app-wrapper :is(input,textarea,select){padding:14px 16px;font:inherit}
+.app-wrapper :is(input,textarea,select):focus{outline:3px solid #ffb54788;border-color:#ffb547}
+
+/* footer */
+.site-footer{margin-top:40px;border-radius:44px 44px 0 0;background:radial-gradient(circle at 50% 110%,#ffb54740,transparent 45%),#08112a}
+.site-footer::after{content:"TWINS AI";display:block;text-align:center;font:700 clamp(3rem,14vw,12rem)/1.1 'Playfair Display',serif;color:#ffb54722}
+.tw .word{display:none}
+
+@media(max-width:700px){
+  .app-wrapper .home-dark-section{margin:16px 8px;border-radius:24px}
+  .app-wrapper .detail-hero,.app-wrapper .service-detail-hero{border-radius:0 0 26px 26px}
+}
