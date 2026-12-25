@@ -1,287 +1,63 @@
 {% extends "public/base.html" %}
 {% load static %}
 
-{% block title %}AI, Web & Software Development Company in India | Twins AI{% endblock %}
-{% block meta_description %}Twins AI Technology is an AI and software development company in India. We build AI agents, chatbots, CRM, ERP, SaaS and web apps. Get a free consultation today.{% endblock %}
-{% block og_title %}AI, Web & Software Development Company in India | Twins AI Technology{% endblock %}
-{% block og_description %}AI agents, chatbots, CRM, ERP, SaaS and custom web development for startups and enterprises.{% endblock %}
-{% block tw_title %}AI, Web & Software Development Company in India{% endblock %}
-
-{% block extra_head %}
-<link rel="preload" as="image" href="{% static 'images/ai-hero.jpg' %}" fetchpriority="high">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {"@type":"Question","name":"What does Twins AI Technology do?","acceptedAnswer":{"@type":"Answer","text":"Twins AI Technology is an AI and software development company in India. We build AI agents, chatbots, CRM, ERP, SaaS products, websites and custom web applications."}},
-    {"@type":"Question","name":"How much does custom software or AI development cost?","acceptedAnswer":{"@type":"Answer","text":"Cost depends on scope, features, integrations and timeline. Share your requirement with us and we will send a clear, itemised quotation."}},
-    {"@type":"Question","name":"How long does it take to build a website or software product?","acceptedAnswer":{"@type":"Answer","text":"A business website usually takes 2 to 4 weeks. A CRM, ERP or SaaS MVP typically takes 6 to 12 weeks depending on complexity."}},
-    {"@type":"Question","name":"Do you provide support after launch?","acceptedAnswer":{"@type":"Answer","text":"Yes. We offer maintenance, monitoring, bug-fixing and feature upgrades after launch so your product keeps growing."}},
-    {"@type":"Question","name":"Can you build AI agents and chatbots for my business?","acceptedAnswer":{"@type":"Answer","text":"Yes. We build custom AI agents and chatbots for customer support, lead generation, internal automation and data workflows."}}
-  ]
-}
-</script>
-{% endblock %}
-
 {% block content %}
+<div class="tw">
+  <section class="hero">
+    <video autoplay muted loop playsinline aria-hidden="true"><source src="{% static 'videos/hero.mp4' %}" type="video/mp4"></video>
+    <h1>Software and AI that move your business forward</h1>
+    <p>We design, build and support intelligent products for startups and enterprises.</p>
+    <div><a class="btn" href="{% url 'contact' %}">Book a free consultation</a><a class="btn alt" href="{% url 'services' %}">See our services</a></div>
+  </section>
 
-<!-- ================= HERO ================= -->
-<section class="hero-section">
-  <div class="section-container hero-grid">
+  {% if metrics %}
+  <section class="mist"><div class="grid">
+    {% for m in metrics %}<div><h2>{{ m.number }}</h2><p>{{ m.label }}</p></div>{% endfor %}
+  </div></section>
+  {% endif %}
 
-    <div>
-      <span class="hero-tag"><i></i> Accepting new projects</span>
-
-      <h1 class="hero-title">AI, Web &amp; Software Development Company in India — <span>Built to Scale</span></h1>
-
-      <p class="hero-lead">
-        We design and build AI agents, SaaS products, CRM, ERP systems and high-performance websites
-        that help startups and enterprises automate work and grow faster.
-      </p>
-
-      <div class="hero-buttons">
-        <a href="{% url 'contact' %}" class="btn-primary">Get Free Consultation →</a>
-        <a href="{% url 'case_studies' %}" class="btn-outline">View Our Work</a>
-      </div>
-
-      <div class="hero-trust">
-        <div><b>AI-First</b>Every product</div>
-        <div><b>Custom</b>No templates</div>
-        <div><b>Secure</b>Scalable code</div>
-      </div>
+  <section>
+    <h2>Everything you need to build and scale</h2>
+    <div class="grid">
+      <div><h3>AI agents and chatbots</h3><p>Answer customers and qualify leads on web and WhatsApp, with handover to your team.</p></div>
+      <div><h3>Custom software</h3><p>Portals, booking systems and internal tools built around how your people work.</p></div>
+      <div><h3>Web development</h3><p>Fast, search-friendly websites and web apps for every screen.</p></div>
+      <div><h3>Mobile apps</h3><p>Android and iOS apps with secure sign-in, payments and notifications.</p></div>
+      <div><h3>CRM and ERP</h3><p>Sales, stock, accounts and HR together in one system.</p></div>
+      <div><h3>SaaS products</h3><p>From first prototype to subscriptions, dashboards and cloud deployment.</p></div>
     </div>
+  </section>
 
-    <div class="hero-visual">
-      <div class="frame">
-        <img src="{% static 'images/ai-hero.jpg' %}"
-             alt="Twins AI Technology team building AI-powered software"
-             width="1248" height="832" fetchpriority="high" decoding="async">
-      </div>
-      <div class="float-card float-b"><span class="ic">🤖</span><div>AI Agents<small>Automate workflows</small></div></div>
-      <div class="float-card float-a"><span class="ic">🚀</span><div>Fast Delivery<small>Agile sprints</small></div></div>
+  <section class="dark">
+    <h2>From idea to launch</h2>
+    <div class="grid">
+      <div><h3>1. Discover</h3><p>We study your goals and agree on scope.</p></div>
+      <div><h3>2. Design</h3><p>You review screens before development starts.</p></div>
+      <div><h3>3. Build and test</h3><p>Short cycles with regular demos.</p></div>
+      <div><h3>4. Launch and support</h3><p>Deployment, training and ongoing improvements.</p></div>
     </div>
+  </section>
 
-  </div>
-</section>
-
-<!-- ================= TRUSTED BY ================= -->
-{% if client_logos %}
-<section class="trust-section" aria-label="Our clients">
-  <div class="section-container">
-    <p class="trust-title">Trusted by growing businesses</p>
-    <div class="logo-slider">
-      <div class="logo-track">
-        {% for logo in client_logos %}<div class="logo-item"><img src="{{ logo.logo.url }}" alt="{{ logo.name }}" loading="lazy" height="42"></div>{% endfor %}
-        {% for logo in client_logos %}<div class="logo-item" aria-hidden="true"><img src="{{ logo.logo.url }}" alt="" loading="lazy" height="42"></div>{% endfor %}
-      </div>
+  {% if testimonials %}
+  <section class="mist">
+    <h2>What clients say</h2>
+    <div class="grid">
+      {% for t in testimonials %}<div><p>{{ t.feedback }}</p><h3>{{ t.name }}</h3><p>{{ t.company }}</p></div>{% endfor %}
     </div>
-  </div>
-</section>
-{% endif %}
+  </section>
+  {% endif %}
 
-<!-- ================= SERVICES ================= -->
-<section class="home-section" id="services">
-  <div class="section-container">
-    <div class="center fade-up"><span class="eyebrow">What we do</span></div>
-    <h2 class="section-title fade-up">Services that move your business forward</h2>
-    <p class="section-subtitle fade-up">From idea to launch and beyond — one team for AI, web, CRM, ERP and SaaS development.</p>
+  <section>
+    <h2>Common questions</h2>
+    <details><summary>How long does a project take?</summary><p>It depends on scope. You get a timeline after the discovery call.</p></details>
+    <details><summary>How is pricing decided?</summary><p>We estimate from your features and split the work into milestones.</p></details>
+    <details><summary>Do you help after launch?</summary><p>Yes, with maintenance, monitoring and new features.</p></details>
+  </section>
 
-    <div class="services-grid">
-      {% for s in services|slice:":6" %}
-      <a href="{% url 'service_detail' s.slug %}" class="service-card fade-up">
-        <span class="svc-num">0{{ forloop.counter }}</span>
-        <div class="icon-circle">{% cycle '🌐' '🤖' '📊' '🗂️' '📱' '🎨' %}</div>
-        <h3>{{ s.title }}</h3>
-        <p>{{ s.description|truncatewords:22 }}</p>
-        <span class="service-cta">Learn more →</span>
-      </a>
-      {% empty %}
-      <a href="{% url 'services' %}" class="service-card fade-up"><div class="icon-circle">🌐</div><h3>Web Development</h3><p>Fast, secure and SEO-ready websites and web apps.</p><span class="service-cta">Learn more →</span></a>
-      <a href="{% url 'ai_agents' %}" class="service-card fade-up"><div class="icon-circle">🤖</div><h3>AI Agents &amp; Chatbots</h3><p>Custom AI agents that automate support, sales and operations.</p><span class="service-cta">Learn more →</span></a>
-      <a href="{% url 'services' %}" class="service-card fade-up"><div class="icon-circle">📊</div><h3>CRM &amp; ERP</h3><p>Business software tailored to your workflow and team.</p><span class="service-cta">Learn more →</span></a>
-      {% endfor %}
-    </div>
-
-    <div class="center" style="margin-top:44px"><a href="{% url 'services' %}" class="btn-outline">View all services</a></div>
-  </div>
-</section>
-
-<!-- ================= WHY US (split) ================= -->
-<section class="home-dark-section">
-  <div class="section-container split">
-    <div class="fade-up">
-      <img src="{% static 'images/company-overview.jpg' %}" alt="Twins AI Technology engineers collaborating on a software project" width="1536" height="1024" loading="lazy" decoding="async">
-    </div>
-    <div class="fade-up">
-      <span class="eyebrow">Why Twins AI</span>
-      <h2 style="margin-bottom:16px">A technology partner, not just a vendor</h2>
-      <p>We combine AI, cloud architecture and modern engineering to build products that are fast, secure and ready to scale — with clear communication at every step.</p>
-      <ul class="check-list" style="margin:22px 0 28px">
-        <li>AI-first thinking built into every product</li>
-        <li>100% custom code — no cookie-cutter templates</li>
-        <li>Transparent pricing and weekly progress updates</li>
-        <li>Post-launch support, maintenance and upgrades</li>
-      </ul>
-      <a href="{% url 'about' %}" class="btn-primary">About Twins AI →</a>
-    </div>
-  </div>
-</section>
-
-<!-- ================= METRICS ================= -->
-{% if metrics %}
-<section class="metrics-section">
-  <div class="section-container">
-    <div class="metrics-grid">
-      {% for m in metrics %}
-      <div class="metric-card fade-up">
-        <h3 class="counter" data-target="{{ m.number }}">{{ m.number }}</h3>
-        <p>{{ m.label }}</p>
-      </div>
-      {% endfor %}
-    </div>
-  </div>
-</section>
-{% endif %}
-
-<!-- ================= PROCESS ================= -->
-<section class="home-section">
-  <div class="section-container">
-    <div class="center fade-up"><span class="eyebrow">How we work</span></div>
-    <h2 class="section-title fade-up">A simple, transparent process</h2>
-    <p class="section-subtitle fade-up">Four clear steps from first call to a product your customers love.</p>
-    <div class="process-grid">
-      <div class="process-step fade-up"><h3>Discovery</h3><p>We understand your goals, users and requirements, then plan the roadmap.</p></div>
-      <div class="process-step fade-up delay-1"><h3>UI/UX Design</h3><p>Clean, conversion-focused designs you can review before development.</p></div>
-      <div class="process-step fade-up delay-2"><h3>Development</h3><p>Agile sprints, regular demos and rigorous testing for quality.</p></div>
-      <div class="process-step fade-up delay-3"><h3>Launch &amp; Support</h3><p>Secure deployment, monitoring and continuous improvement.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= TECH STACK ================= -->
-<section class="home-dark-section">
-  <div class="section-container">
-    <h2 class="section-title fade-up">Technologies we work with</h2>
-    <p class="section-subtitle fade-up">Modern, proven tools chosen for performance, security and long-term maintainability.</p>
-    <div class="chip-wrap fade-up">
-      <span class="chip">Python</span><span class="chip">Django</span><span class="chip">React</span><span class="chip">Next.js</span>
-      <span class="chip">Node.js</span><span class="chip">PostgreSQL</span><span class="chip">OpenAI / LLMs</span><span class="chip">LangChain</span>
-      <span class="chip">REST APIs</span><span class="chip">AWS</span><span class="chip">Docker</span><span class="chip">Razorpay</span>
-      <span class="chip">Tailwind CSS</span><span class="chip">Flutter</span>
-    </div>
-  </div>
-</section>
-
-<!-- ================= INDUSTRIES ================= -->
-{% if industries %}
-<section class="home-section">
-  <div class="section-container">
-    <h2 class="section-title fade-up">Industries we serve</h2>
-    <p class="section-subtitle fade-up">Domain-focused solutions for real business problems.</p>
-    <div class="services-grid">
-      {% for industry in industries|slice:":6" %}
-      <a href="{% url 'industry_detail' industry.slug %}" class="service-card fade-up">
-        {% if industry.icon %}<div class="icon-circle">{{ industry.icon }}</div>{% endif %}
-        <h3>{{ industry.title }}</h3>
-        <p>{{ industry.short_description|default:"AI-powered solutions designed for this industry."|truncatewords:18 }}</p>
-        <span class="learn-more">Explore →</span>
-      </a>
-      {% endfor %}
-    </div>
-    <div class="center" style="margin-top:44px"><a href="{% url 'industries' %}" class="btn-outline">View all industries</a></div>
-  </div>
-</section>
-{% endif %}
-
-<!-- ================= CASE STUDIES ================= -->
-{% if case_studies %}
-<section class="home-dark-section">
-  <div class="section-container">
-    <h2 class="section-title fade-up">Case studies</h2>
-    <p class="section-subtitle fade-up">Real problems, practical solutions, measurable results.</p>
-    <div class="services-grid">
-      {% for case in case_studies %}
-      <a href="{% url 'case_study_detail' case.slug %}" class="service-card fade-up">
-        <span class="case-tag">{{ case.industry.title }}</span>
-        <h3>{{ case.title }}</h3>
-        <p>{{ case.problem|truncatewords:24 }}</p>
-        <span class="service-cta">Read case study →</span>
-      </a>
-      {% endfor %}
-    </div>
-    <div class="center" style="margin-top:44px"><a href="{% url 'case_studies' %}" class="btn-outline">All case studies</a></div>
-  </div>
-</section>
-{% endif %}
-
-<!-- ================= TESTIMONIALS ================= -->
-{% if testimonials %}
-<section class="home-section">
-  <div class="section-container">
-    <h2 class="section-title fade-up">What our clients say</h2>
-    <p class="section-subtitle fade-up">Feedback from the teams we have built products with.</p>
-    <div class="testi-grid">
-      {% for t in testimonials %}
-      <figure class="testi-card fade-up">
-        <div class="stars" aria-label="5 star rating">★★★★★</div>
-        <blockquote><p>“{{ t.feedback|truncatewords:40 }}”</p></blockquote>
-        <figcaption class="testi-who">
-          <span class="av">{{ t.name|slice:":1"|upper }}</span>
-          <span><b>{{ t.name }}</b><small>{{ t.company }}</small></span>
-        </figcaption>
-      </figure>
-      {% endfor %}
-    </div>
-  </div>
-</section>
-{% endif %}
-
-<!-- ================= FAQ ================= -->
-<section class="home-dark-section">
-  <div class="section-container">
-    <h2 class="section-title fade-up">Frequently asked questions</h2>
-    <p class="section-subtitle fade-up">Quick answers to what most clients ask before we start.</p>
-    <div class="faq-list">
-      <details class="faq-item"><summary>What does Twins AI Technology do?</summary><p>We are an AI and software development company in India. We build AI agents, chatbots, CRM, ERP, SaaS products, websites and custom web applications.</p></details>
-      <details class="faq-item"><summary>How much does custom software or AI development cost?</summary><p>Cost depends on scope, features, integrations and timeline. Share your requirement with us and we will send a clear, itemised quotation.</p></details>
-      <details class="faq-item"><summary>How long does it take to build a website or software product?</summary><p>A business website usually takes 2 to 4 weeks. A CRM, ERP or SaaS MVP typically takes 6 to 12 weeks depending on complexity.</p></details>
-      <details class="faq-item"><summary>Do you provide support after launch?</summary><p>Yes. We offer maintenance, monitoring, bug-fixing and feature upgrades after launch so your product keeps growing.</p></details>
-      <details class="faq-item"><summary>Can you build AI agents and chatbots for my business?</summary><p>Yes. We build custom AI agents and chatbots for customer support, lead generation, internal automation and data workflows.</p></details>
-    </div>
-  </div>
-</section>
-
-<!-- ================= BLOG ================= -->
-{% if blog_posts %}
-<section class="home-section">
-  <div class="section-container">
-    <h2 class="section-title fade-up">Latest insights</h2>
-    <p class="section-subtitle fade-up">Practical ideas on AI, software and digital growth.</p>
-    <div class="blog-grid">
-      {% for post in blog_posts|slice:":3" %}
-      <a href="{{ post.get_absolute_url }}" class="blog-card fade-up">
-        {% if post.image %}<div class="blog-image"><img src="{{ post.image.url }}" alt="{{ post.title }}" loading="lazy" width="600" height="375"></div>{% endif %}
-        <div class="blog-content">
-          <span class="blog-date">{{ post.created_at|date:"d M Y" }}</span>
-          <h3 class="blog-title">{{ post.title }}</h3>
-          <p class="blog-description">{% if post.short_description %}{{ post.short_description|truncatewords:20 }}{% else %}{{ post.content|striptags|truncatewords:20 }}{% endif %}</p>
-          <span class="blog-read">Read more →</span>
-        </div>
-      </a>
-      {% endfor %}
-    </div>
-  </div>
-</section>
-{% endif %}
-
-<!-- ================= FINAL CTA ================= -->
-<section class="home-cta">
-  <div class="section-container">
-    <h2>Ready to build your next product with AI?</h2>
-    <p style="max-width:640px;margin:16px auto 28px">Tell us your idea. We will reply within 24 hours with a clear plan, timeline and quotation.</p>
-    <a href="{% url 'contact' %}" class="btn-primary">Start your project →</a>
-  </div>
-</section>
-
+  <section class="dark">
+    <h2>Have a project in mind?</h2>
+    <p>Tell us what you want to build.</p>
+    <a class="btn" href="{% url 'contact' %}">Talk to our team</a>
+  </section>
+</div>
 {% endblock %}
